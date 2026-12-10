@@ -1,0 +1,1411 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--
+  OPIMED AUDITIVA | LP DE EXPERIMENTAÇÃO v3.1 (ajustes da diretoria sobre a v3)
+  Arquivo: lp-experimentacao-opimed-tecnico-3ads-v3-1.html
+  Versão da página: lp-experimentacao-v3.1
+  Lógica do questionário, parametrização regional, eventos e integrações: iguais à v2.
+  Blocos: estilos | conteúdo | opimed-lp-config | opimed-lp-conteudo | opimed-lp-app
+-->
+<title>Aparelhos Auditivos | Teste Gratuito por 7 Dias na Opimed</title>
+<meta name="description" content="Experimente ouvir melhor. Teste aparelhos auditivos de diferentes marcas gratuitamente por 7 dias, com orientação especializada da Opimed.">
+<link rel="canonical" href="https://www.opimed.com.br/aparelhos-auditivos">
+<meta property="og:title" content="Experimente ouvir melhor | Teste gratuito por 7 dias">
+<meta property="og:description" content="Conheça tecnologias auditivas de diferentes marcas e experimente gratuitamente por 7 dias.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#F7F1E7">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* =========================================================
+   1. VARIÁVEIS (mesma base das LPs de Crédito Acessibilidade, Regionais e Marcas)
+   Ritmo de seções: creme > escuro > branco > dourado > branco > creme > branco > escuro
+   ========================================================= */
+:root{
+  --ink:#1E2329;--ink-2:#454C56;--ink-3:#646B75;
+  --gold:#BC914C;--gold-hover:#A9803F;--gold-deep:#86652F;--gold-soft:#F7F1E7;--gold-line:#E6D7BD;--gold-light:#E9D4AE;
+  --line:#E5E1DA;--surface:#FAF8F5;--white:#fff;
+  --dark:#1A1E24;--dark-2:#242A32;--on-dark:#F3EEE6;--on-dark-2:#C9C2B6;--gold-on-dark:#DDBB82;
+  --error:#A8261D;--error-bg:#FCEDEB;--success:#1D6440;--success-bg:#EAF5EE;
+  --rev:#5E3596;--rev-bg:#F1EAFB;
+  --ff:'Figtree',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+  --r:8px;--r-lg:14px;--r-xl:22px;--wrap:1200px;--gutter:clamp(20px,4vw,40px);
+  --shadow:0 30px 70px -30px rgba(30,35,41,.35),0 2px 6px rgba(30,35,41,.06);
+  --t:200ms cubic-bezier(.2,.7,.2,1);
+}
+@media (prefers-reduced-motion:reduce){:root{--t:0ms}}
+
+/* 2. BASE */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:76px}
+body{margin:0;font-family:var(--ff);font-size:1.125rem;line-height:1.6;color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased}
+main{overflow-x:clip}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--gold-deep);text-underline-offset:3px}
+a:hover{color:var(--ink)}
+h1,h2,h3{line-height:1.08;letter-spacing:-.02em;margin:0;font-weight:800;color:inherit}
+p{margin:0}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:4px}
+.dark :focus-visible,.seven :focus-visible{outline-color:#fff}
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--gutter)}
+.skip{position:absolute;left:12px;top:-60px;background:var(--ink);color:#fff;padding:10px 16px;border-radius:var(--r);z-index:100;text-decoration:none}
+.skip:focus{top:12px;color:#fff}
+.no-js .js-only{display:none!important}
+.js .nojs-only{display:none!important}
+[hidden]{display:none!important}
+.eyebrow{font-size:.8125rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-deep);display:flex;align-items:center;gap:12px}
+.eyebrow::before{content:"";width:28px;height:2px;background:var(--gold)}
+.dark .eyebrow{color:var(--gold-on-dark)}
+.sec{padding:clamp(64px,9vw,120px) 0;position:relative}
+.sec h2{font-size:clamp(2rem,4.6vw,3.4rem)}
+.lead{font-size:clamp(1.0625rem,1.6vw,1.25rem);color:var(--ink-2);margin-top:18px;max-width:560px}
+.dark{background:var(--dark);color:var(--on-dark)}
+.dark .lead{color:var(--on-dark-2)}
+.cream{background:var(--gold-soft)}
+.note{font-size:.8125rem;color:var(--ink-3);line-height:1.5}
+.dark .note{color:#9C958A}
+.waves{position:absolute;pointer-events:none;color:var(--gold);opacity:.35}
+.waves svg{width:100%;height:100%;display:block}
+
+/* Botões: dourado = teste gratuito; escuro = ação secundária */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:14px 28px;border-radius:999px;border:2px solid transparent;font-weight:800;font-size:1.0625rem;line-height:1.2;text-decoration:none;cursor:pointer;transition:background var(--t),color var(--t),border-color var(--t),transform var(--t);text-align:center}
+.btn:active{transform:scale(.98)}
+.btn-gold{background:var(--gold);color:var(--ink)}.btn-gold:hover{background:var(--gold-hover);color:var(--ink)}
+.btn-ink{background:var(--ink);color:#fff}.btn-ink:hover{background:#000;color:#fff}
+.btn-line{background:transparent;color:var(--ink);border-color:var(--ink)}.btn-line:hover{background:var(--ink);color:#fff}
+.btn[disabled]{opacity:.65;cursor:not-allowed}
+.btn svg{width:20px;height:20px;flex:none}
+.btn-block{width:100%}
+.link-btn{background:none;border:0;padding:6px 2px;color:var(--ink-2);font-weight:700;cursor:pointer;min-height:44px;display:inline-flex;align-items:center;gap:6px;font-size:.9375rem;border-radius:6px}
+.link-btn:hover{color:var(--ink)}
+.link-btn svg{width:18px;height:18px}
+.wa-link{display:inline-flex;align-items:center;gap:10px;font-weight:700;color:inherit;min-height:48px;text-decoration:none;font-size:1rem}
+.wa-link svg{width:22px;height:22px;color:var(--gold-deep)}
+.wa-link span{border-bottom:2px solid var(--gold)}
+.wa-link:hover{color:inherit}.wa-link:hover span{border-color:currentColor}
+.dark .wa-link svg,.seven .wa-link svg{color:currentColor}
+.cta-row{display:flex;flex-wrap:wrap;gap:14px 26px;align-items:center;margin-top:30px}
+
+/* Revisão (some em publicação) */
+.pend{background:var(--rev-bg);color:var(--rev);border-bottom:2px dashed var(--rev);padding:0 .25em;border-radius:3px;font-weight:700;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.85em}
+.dark .pend,.seven .pend{background:#3A2B52;color:#E6D7FF;border-color:#B794F6}
+.rev-badge{display:inline-flex;align-items:center;font-size:.6875rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--rev);background:var(--rev-bg);border:1px solid #D9C7F2;padding:3px 8px;border-radius:999px;vertical-align:middle;line-height:1.3;max-width:100%}
+.rev-note{display:block;margin-top:12px;font-size:.8125rem;color:var(--rev);background:var(--rev-bg);border-left:3px solid var(--rev);padding:7px 11px;max-width:620px}
+.review-banner{background:var(--rev);color:#fff;font-size:.875rem;line-height:1.4}
+.review-banner .wrap{display:flex;gap:6px 16px;align-items:center;justify-content:space-between;padding-top:8px;padding-bottom:8px;flex-wrap:wrap}
+.review-banner button{background:#fff;color:var(--rev);border:0;border-radius:4px;padding:6px 12px;font-weight:700;cursor:pointer}
+@media (max-width:767px){.review-banner{font-size:.8125rem}.review-banner .rb-long{display:none}.review-banner .wrap{padding-top:5px;padding-bottom:5px}.review-banner button{padding:4px 10px}}
+
+/* Animações de entrada (somente com JS e movimento permitido) */
+.rv [data-reveal]{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.rv [data-reveal].in{opacity:1;transform:none}
+
+/* 3. CABEÇALHO */
+.site-header{position:sticky;top:0;z-index:40;background:rgba(247,241,231,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--gold-line)}
+.header-inner{display:flex;align-items:center;justify-content:space-between;height:64px;gap:12px}
+.brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
+.brand img{height:34px;width:auto}
+.wordmark{font-weight:900;font-size:1.4rem;letter-spacing:-.03em;color:var(--ink);line-height:1}
+.wordmark small{display:block;font-size:.625rem;font-weight:800;letter-spacing:.24em;text-transform:uppercase;color:var(--gold-deep);margin-top:3px}
+.header-actions{display:none;gap:18px;align-items:center}
+.header-actions .btn{min-height:46px;padding:9px 20px;font-size:.9375rem}
+@media (min-width:860px){.header-actions{display:flex}}
+
+/* 4. PRIMEIRA DOBRA */
+.hero{position:relative;overflow:hidden;background:var(--gold-soft);padding:18px 0 40px}
+.hero .waves{left:-10%;right:-10%;bottom:-30px;height:240px;opacity:.45}
+.hero-grid{position:relative;display:grid;gap:18px;align-items:start}
+.hero h1{font-size:clamp(2.375rem,8vw,4.75rem);font-weight:900;letter-spacing:-.045em;line-height:.98;max-width:9.5ch}
+.offer{margin-top:12px;font-size:clamp(1.25rem,3.6vw,1.625rem);font-weight:700;color:var(--ink);line-height:1.1;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 .35em}
+.offer strong{position:relative;font-size:2.05em;font-weight:900;letter-spacing:-.04em;color:var(--gold-deep);line-height:1;white-space:nowrap}
+.offer strong::after{content:"";position:absolute;left:0;right:.25em;bottom:-.12em;height:.22em;background:no-repeat center/100% 100% url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 20' preserveAspectRatio='none'%3E%3Cpath d='M2 14 C 40 4, 80 18, 120 9 S 180 6, 198 10' fill='none' stroke='%23BC914C' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E")}
+/* Chamada regional fixa: faixa escura de destaque. */
+.scarcity{margin-top:18px;display:inline-flex;align-items:center;gap:10px;padding:7px 16px 7px 7px;border-radius:999px;background:#fff;border:1.5px solid var(--gold-line);font-size:.9375rem;font-weight:800;color:var(--ink);line-height:1.25;max-width:100%}
+.scarcity .pin{flex:none;position:relative;width:28px;height:28px;border-radius:50%;background:var(--gold-soft);display:grid;place-items:center;color:var(--gold-deep)}
+.scarcity .pin svg{width:15px;height:15px;position:relative;z-index:1}
+.scarcity[data-ativa="true"]{background:var(--ink);border-color:var(--ink);color:#fff;font-size:1.0625rem;font-weight:900;padding:9px 20px 9px 9px;box-shadow:0 14px 28px -14px rgba(30,35,41,.7)}
+.scarcity[data-ativa="true"] .pin{width:34px;height:34px;background:var(--gold);color:var(--ink)}
+.scarcity[data-ativa="true"] .pin svg{width:18px;height:18px}
+@media (prefers-reduced-motion:no-preference){
+  .scarcity[data-ativa="true"] .pin::after{content:"";position:absolute;inset:0;border-radius:50%;background:var(--gold);animation:pulso 1.8s ease-out infinite}
+  @keyframes pulso{0%{transform:scale(1);opacity:.7}100%{transform:scale(1.9);opacity:0}}
+}
+.trust{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px}
+.trust li{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--gold-line);border-radius:999px;padding:6px 12px 6px 6px;font-size:.875rem;font-weight:700;color:var(--ink)}
+.trust .ic{width:26px;height:26px;border-radius:50%;background:var(--gold-soft);display:grid;place-items:center;color:var(--gold-deep)}
+.trust .ic svg{width:15px;height:15px}
+.trust-desk{display:none;margin-top:34px}
+.trust-mob{margin-top:16px;order:2}
+.hero-side{position:relative;display:flex;flex-direction:column}
+.hero-photo{order:3;margin:18px 0 0}
+.hero-photo .frame{aspect-ratio:4/3;border-radius:var(--r-lg)}
+@media (min-width:768px){.hero{padding:44px 0 80px}.trust-desk{display:flex}.trust-mob{display:none}.scarcity{font-size:1rem}.scarcity[data-ativa="true"]{font-size:1.1875rem}}
+@media (min-width:1024px){
+  .hero h1{max-width:none;font-size:clamp(3rem,4.5vw,4.25rem)}
+  .hero{padding:40px 0 100px}
+  .hero-grid{grid-template-columns:minmax(0,10fr) minmax(0,14fr);gap:40px}
+  .hero-copy{padding-top:70px;position:relative;z-index:3}
+  .hero-side{display:block;padding:30px 0 0;min-height:600px}
+  .hero-side .hero-photo{position:absolute;top:0;right:0;width:58%;height:calc(100% - 10px);margin:0}
+  .hero-side .hero-photo .frame{height:100%;aspect-ratio:auto;border-radius:var(--r-xl)}
+  .quiz{position:relative;z-index:2;width:72%;margin-top:60px}
+}
+
+/* Imagens */
+.media{margin:0;position:relative}
+.frame{position:relative;width:100%;overflow:hidden;background:#EFE6D6;border-radius:var(--r-lg)}
+.frame img{width:100%;height:100%;object-fit:cover}
+.frame.contain img{object-fit:contain}
+.ph{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:16px;background:repeating-linear-gradient(135deg,#F3ECE0 0 14px,#EBE0CC 14px 28px);color:var(--ink-2)}
+.ph b{font-size:.6875rem;letter-spacing:.14em;text-transform:uppercase;color:var(--rev)}
+.ph span{font-size:.875rem;margin-top:5px;max-width:34ch;line-height:1.35}
+.ph-empty{position:absolute;inset:0;background:#EFE6D6;color:var(--gold)}
+.ph-empty svg{position:absolute;left:-10%;width:120%;top:30%;height:60%;opacity:.5}
+.dark .ph-empty{background:var(--dark-2)}
+
+/* Questionário */
+.quiz{background:#fff;border-radius:var(--r-xl);box-shadow:var(--shadow);padding:18px 16px 12px;scroll-margin-top:76px;order:1}
+@media (min-width:768px){.quiz{padding:26px 30px 18px}}
+.qz-top{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.qz-chip{font-size:.75rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--gold-deep)}
+.qz-prog{flex:1;display:flex;gap:5px}
+.qz-prog i{flex:1;height:5px;border-radius:999px;background:var(--gold-soft);overflow:hidden;position:relative}
+.qz-prog i::after{content:"";position:absolute;inset:0;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .35s ease}
+.qz-prog i.on::after{transform:scaleX(1)}
+.qz-count{font-size:.8125rem;font-weight:800;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.qz-view{animation:qzIn .28s ease both}
+.qz-view.back{animation-name:qzBack}
+@keyframes qzIn{from{opacity:0;transform:translateX(16px)}to{opacity:1;transform:none}}
+@keyframes qzBack{from{opacity:0;transform:translateX(-16px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.qz-view{animation:none}}
+.qz-q{font-size:clamp(1.375rem,3.6vw,1.75rem);font-weight:800;line-height:1.18;letter-spacing:-.02em;outline:none}
+.qz-yn{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.qz-btn{position:relative;min-height:64px;border:2px solid var(--gold-line);border-radius:999px;background:var(--gold-soft);font-size:1.25rem;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;transition:background var(--t),border-color var(--t),color var(--t),transform var(--t)}
+.qz-btn:hover{border-color:var(--gold);background:#fff}
+.qz-btn:active{transform:scale(.97)}
+.qz-btn .ck{display:none;width:22px;height:22px}
+.qz-btn[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.qz-btn[aria-pressed="true"] .ck{display:block;color:var(--gold)}
+.qz-foot{margin-top:12px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 12px;min-height:44px}
+.qz-nav{display:flex;gap:0 10px}
+.qz-skip{font-weight:800;color:var(--gold-deep);text-decoration:none;display:inline-flex;align-items:center;gap:6px;min-height:44px;font-size:.9375rem;background:none;border:0;cursor:pointer;padding:6px 2px}
+.qz-skip:hover{color:var(--ink)}
+.qz-skip svg{width:18px;height:18px}
+.qz-result h2{font-size:clamp(1.5rem,3.6vw,2rem);outline:none}
+.qz-result .qz-sub{margin-top:8px;color:var(--ink-2);font-size:1.0625rem;line-height:1.5}
+.qz-alt{margin-top:6px;display:flex;flex-wrap:wrap;align-items:center;gap:0 18px}
+
+/* Formulário compacto */
+.lead-form{margin-top:16px;display:grid;gap:12px}
+.f-row{display:grid;gap:12px}
+@media (min-width:560px){.f-row{grid-template-columns:1fr 1fr}}
+.field{display:grid;gap:5px}
+.field-hint,.form-hint{font-size:.875rem;color:var(--ink-2)}
+.field label{font-weight:700;font-size:.9375rem}
+.field input,.field select{width:100%;min-height:54px;padding:12px 14px;border:1.5px solid #D2CBBF;border-radius:var(--r);font:inherit;font-size:1.0625rem;color:var(--ink);background:#fff;appearance:none;-webkit-appearance:none}
+.field select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%231E2329' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;padding-right:40px}
+.field input:focus,.field select:focus{border-color:var(--ink);outline:3px solid rgba(188,145,76,.45);outline-offset:0}
+.field[data-invalid="true"] input,.field[data-invalid="true"] select{border-color:var(--error);background:var(--error-bg)}
+.field-error{font-size:.875rem;color:var(--error);font-weight:700;display:flex;gap:6px;align-items:flex-start}
+.legal{display:grid;gap:6px;font-size:.8125rem;color:var(--ink-3);line-height:1.45}
+.legal .check{display:flex;gap:10px;align-items:flex-start;cursor:pointer}
+.legal .check input{width:20px;height:20px;margin:0;accent-color:var(--ink);flex:none}
+.hp-field{position:absolute!important;left:-9999px!important;width:1px;height:1px;overflow:hidden}
+.form-status{font-size:.9375rem;border-radius:var(--r);padding:11px 13px;line-height:1.45}
+.form-status[data-tipo="erro"]{background:var(--error-bg);color:var(--error);border:1px solid #F0C8C3}
+.form-success{display:flex;gap:14px;align-items:flex-start;background:var(--success-bg);border:1px solid #BFE0CB;border-radius:var(--r-lg);padding:18px;margin-top:14px;color:var(--ink)}
+.form-success .ok{flex:none;width:36px;height:36px;border-radius:50%;background:var(--success);color:#fff;display:grid;place-items:center}
+.form-success .ok svg{width:20px;height:20px}
+.form-success h3{font-size:1.1875rem;color:var(--success);outline:none}
+.form-success p{margin-top:4px;color:var(--ink-2);font-size:1rem}
+.spinner{width:18px;height:18px;border:2.5px solid rgba(30,35,41,.25);border-top-color:var(--ink);border-radius:50%;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* 5. TECNOLOGIA (escura, produto ao centro) */
+.tech{overflow:hidden}
+.tech .waves{left:-5%;right:-5%;top:10%;height:80%;opacity:.14}
+.tech-head{position:relative;text-align:center;max-width:760px;margin:0 auto}
+.tech-head .eyebrow{justify-content:center}
+.tech-head h2{margin-top:16px;color:#fff}
+.tech-head .lead{margin-left:auto;margin-right:auto}
+.orbit{position:relative;margin-top:clamp(36px,5vw,60px);display:grid;gap:12px;grid-template-columns:1fr 1fr}
+.orbit .core{grid-column:1/-1;position:relative;display:grid;place-items:center;padding:10px 0}
+@media (max-width:959px){.orbit .core{order:-1}}
+.orbit .core::before{content:"";position:absolute;width:min(78vw,360px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(188,145,76,.38),rgba(188,145,76,0) 68%)}
+.orbit .core .frame{position:relative;width:min(70vw,320px);aspect-ratio:1;background:transparent}
+.orbit .core .ph,.orbit .core .ph-empty{border-radius:50%}
+.attr{display:flex;flex-direction:column;gap:8px;padding:16px;border-radius:var(--r-lg);background:var(--dark-2);border:1px solid #333A44}
+.attr .ic{width:42px;height:42px;border-radius:50%;background:rgba(188,145,76,.16);color:var(--gold-on-dark);display:grid;place-items:center}
+.attr .ic svg{width:22px;height:22px}
+.attr b{font-size:1.0625rem;line-height:1.2;color:#fff}
+.attr span{font-size:.875rem;color:var(--on-dark-2);line-height:1.35}
+.attr sup{color:var(--gold-on-dark);font-size:.75em}
+@media (min-width:960px){
+  .orbit{grid-template-columns:1fr 1.25fr 1fr;grid-template-rows:repeat(3,auto);gap:16px 28px;align-items:center}
+  .orbit .core{grid-column:2;grid-row:1/4}
+  .orbit .core .frame{width:100%;max-width:400px}
+  .orbit .core::before{width:min(100%,460px)}
+  .attr{flex-direction:row;align-items:center;gap:14px;background:transparent;border:0;padding:8px 0}
+  .attr .ic{flex:none;width:52px;height:52px}
+  .attr .tx{display:flex;flex-direction:column;gap:2px}
+  .attr.l{text-align:right;flex-direction:row-reverse}
+}
+.attr .tx{display:flex;flex-direction:column;gap:3px}
+.attr-g{grid-column:1/-1}
+@media (min-width:960px){.attr-g{grid-column:1/-1;justify-content:center;flex-direction:row!important;text-align:left!important;border-top:1px solid #333A44;margin-top:12px;padding-top:22px}}
+.tech .note{text-align:center;margin-top:26px}
+
+/* 6. MULTIMARCAS (branca) */
+.brands-grid{display:grid;gap:40px;align-items:center}
+@media (min-width:960px){.brands-grid{grid-template-columns:5fr 6fr;gap:64px}}
+.brands-grid h2{margin-top:16px}
+.brand-duo{display:grid;grid-template-columns:1fr 1fr;gap:14px;position:relative}
+.brand-card{display:flex;flex-direction:column;align-items:center;gap:16px;padding:22px 14px 26px;background:var(--surface);border-radius:var(--r-xl);text-align:center}
+.brand-card .frame{width:100%;aspect-ratio:1;background:transparent}
+.brand-card .logo{height:34px;display:flex;align-items:center;justify-content:center;font-size:1.5rem;font-weight:900;letter-spacing:-.02em}
+.brand-card .logo img{max-height:32px;width:auto;filter:brightness(0);opacity:.88}
+.brand-plus{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:10px;font-size:.9375rem;font-weight:700;color:var(--ink-2)}
+.brand-plus::before,.brand-plus::after{content:"";flex:1;height:1px;background:var(--line)}
+
+/* 7. SETE DIAS (dourada) */
+.seven{background:var(--gold);color:var(--ink);overflow:hidden;position:relative}
+.seven .waves{color:#fff;opacity:.28;left:-5%;right:-5%;bottom:-20px;height:300px}
+.seven-grid{position:relative;display:grid;gap:10px;align-items:center}
+@media (min-width:960px){.seven-grid{grid-template-columns:auto 1fr;gap:56px}}
+.seven-num{font-size:clamp(11rem,34vw,22rem);font-weight:900;line-height:.78;letter-spacing:-.08em;color:var(--ink);margin:0 0 6px -6px}
+.seven .eyebrow{color:var(--ink)}
+.seven .eyebrow::before{background:var(--ink)}
+.seven h2{font-size:clamp(1.875rem,4.4vw,3.25rem);margin-top:14px;max-width:16ch}
+.week{list-style:none;margin:30px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media (min-width:600px){.week{grid-template-columns:repeat(4,1fr)}}
+@media (min-width:1100px){.week{grid-template-columns:repeat(7,1fr)}}
+.week li{position:relative;display:flex;flex-direction:column;gap:8px;padding:14px 12px;border-radius:var(--r-lg);background:rgba(255,255,255,.28);border:1px solid rgba(30,35,41,.12);transition:background .5s ease,color .5s ease,transform .5s ease}
+.week li svg{width:26px;height:26px}
+.week li b{font-size:.9375rem;line-height:1.2}
+.week li.on{background:var(--ink);color:#fff}
+.week li.on svg{color:var(--gold-on-dark)}
+.seven .small{margin-top:18px;font-size:.9375rem;font-weight:600;color:rgba(30,35,41,.8);max-width:620px}
+.seven .btn-ink{min-height:58px}
+
+/* 8. CUIDADO OPIMED (branca) */
+.care-head{max-width:760px}
+.care-head h2{margin-top:16px}
+.care-intro{margin-top:14px;max-width:56ch}
+.journey{list-style:none;margin:clamp(36px,5vw,56px) 0 0;padding:0;display:grid;gap:0}
+.journey li{position:relative;display:flex;gap:16px;padding:0 0 26px}
+
+
+.journey .dot{flex:none;width:56px;height:56px;border-radius:50%;background:var(--gold-soft);border:1px solid var(--gold-line);display:grid;place-items:center;color:var(--gold-deep);position:relative;z-index:1}
+.journey .dot svg{width:26px;height:26px}
+.journey h3{font-size:1.1875rem;margin-top:6px}
+.journey p{margin-top:4px;color:var(--ink-2);font-size:.9375rem;line-height:1.45}
+.journey li.hl .dot{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+.journey .tag{display:inline-block;margin-left:6px;font-size:.6875rem;font-weight:900;letter-spacing:.06em;text-transform:uppercase;color:var(--ink);background:var(--gold-light);padding:2px 8px;border-radius:999px;vertical-align:middle}
+@media (min-width:960px){
+  .journey{grid-template-columns:repeat(5,1fr);gap:20px}
+  .journey li{flex-direction:column;padding:0}
+
+}
+
+/* 9. OPIMED + UNIDADES (creme) */
+.about-grid{display:grid;gap:40px;align-items:center}
+@media (min-width:960px){.about-grid{grid-template-columns:6fr 6fr;gap:64px}}
+.about-photo{position:relative}
+.about-photo .frame{aspect-ratio:4/3.4;border-radius:var(--r-xl)}
+.since{position:absolute;left:16px;bottom:16px;background:var(--ink);color:#fff;border-radius:var(--r-lg);padding:14px 18px}
+.since b{display:block;font-size:2.25rem;font-weight:900;line-height:1;color:var(--gold-on-dark);letter-spacing:-.03em;margin-top:2px}
+.since span{font-size:.8125rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.about h2{margin-top:16px}
+.stats{display:flex;flex-wrap:wrap;gap:26px 40px;margin-top:26px}
+.stat b{display:block;font-size:clamp(2.25rem,4vw,3rem);font-weight:900;letter-spacing:-.04em;line-height:1}
+.stat span{display:block;margin-top:4px;font-size:.875rem;color:var(--ink-2);font-weight:600}
+.perks{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:10px}
+.perks li{display:flex;gap:12px;align-items:center;font-weight:700}
+.perks .ic{flex:none;width:36px;height:36px;border-radius:50%;background:#fff;border:1px solid var(--gold-line);display:grid;place-items:center;color:var(--gold-deep)}
+.perks .ic svg{width:18px;height:18px}
+.finder{margin-top:30px;background:#fff;border-radius:var(--r-xl);padding:20px;box-shadow:0 12px 30px -20px rgba(30,35,41,.35)}
+.finder h3{font-size:1.125rem}
+.finder .field{margin-top:10px}
+.units-result{margin-top:14px}
+.units-result p{color:var(--ink-2);font-size:.9375rem}
+.units-actions{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:10px;align-items:center}
+.units-actions .btn{min-height:50px;padding:10px 22px;font-size:1rem}
+
+/* 10. FAQ (branca) */
+.faq-grid{display:grid;gap:30px}
+@media (min-width:960px){.faq-grid{grid-template-columns:4fr 7fr;gap:64px}}
+.faq-grid h2{margin-top:16px;font-size:clamp(1.875rem,3.6vw,2.75rem)}
+.faq{border-top:1px solid var(--line)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:18px;align-items:center;padding:18px 0;font-weight:800;font-size:1.0625rem;min-height:60px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";width:30px;height:30px;flex:none;border-radius:50%;background:var(--gold-soft) no-repeat center/16px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2386652F' stroke-width='2.6'%3E%3Cpath d='M12 5v14M5 12h14'/%3E%3C/svg%3E");transition:transform var(--t)}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq .answer{padding:0 0 20px;color:var(--ink-2);max-width:68ch;font-size:1rem}
+.faq .answer p+p{margin-top:8px}
+
+/* 11. CONVERSÃO FINAL (escura) */
+.final{overflow:hidden}
+.final .waves{left:-10%;right:-10%;bottom:-40px;height:260px;opacity:.18}
+.final-num{position:absolute;right:-2vw;top:50%;transform:translateY(-50%);font-size:clamp(18rem,42vw,34rem);font-weight:900;line-height:.8;letter-spacing:-.08em;color:transparent;-webkit-text-stroke:2px rgba(221,187,130,.22);pointer-events:none;user-select:none}
+.final-grid{position:relative;display:grid;gap:34px;align-items:center}
+@media (min-width:960px){.final-grid{grid-template-columns:6fr 5fr;gap:64px}}
+.final h2{color:#fff;font-size:clamp(2.5rem,6vw,4.5rem);font-weight:900;letter-spacing:-.045em;line-height:.98;max-width:9.5ch}
+.final .offer{color:#fff;margin-top:14px}
+.final .offer strong{color:var(--gold-on-dark)}
+.final .scarcity{background:transparent;border-color:#4A515B;color:#fff}
+.final .scarcity .pin{background:#2A3038;color:var(--gold-on-dark)}
+.final .scarcity[data-ativa="true"]{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+.final .scarcity[data-ativa="true"] .pin{background:var(--ink);color:var(--gold-on-dark)}
+.final .scarcity[data-ativa="true"] .pin::after{background:var(--ink)}
+.final-card{background:#fff;color:var(--ink);border-radius:var(--r-xl);padding:clamp(20px,3vw,30px);box-shadow:0 30px 60px -30px rgba(0,0,0,.6)}
+.final-card h3{font-size:1.375rem}
+.final-card .lead-form{margin-top:14px}
+.final .wa-link{color:#fff}
+
+/* Rodapé */
+.site-footer{background:#14171C;color:#BDB6AB;padding:48px 0 110px;font-size:.9375rem;border-top:1px solid #2A3038}
+.site-footer a{color:#fff}
+.footer-grid{display:grid;gap:28px}
+@media (min-width:860px){.footer-grid{grid-template-columns:4fr 4fr 4fr}.site-footer{padding-bottom:44px}}
+.site-footer .wordmark{color:#fff}.site-footer .wordmark small{color:var(--gold-on-dark)}
+.site-footer .brand-neg img{height:34px;width:auto;filter:brightness(0) invert(1)}
+.site-footer h3{color:#fff;font-size:.75rem;letter-spacing:.16em;text-transform:uppercase;margin-bottom:12px;font-weight:800}
+.site-footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.footer-legal{margin-top:34px;padding-top:20px;border-top:1px solid #2A3038;font-size:.8125rem;color:#8F887D;display:grid;gap:8px}
+.site-footer .pend{background:#3A2B52;color:#E6D7FF;border-color:#B794F6}
+
+/* Barra móvel */
+.mobile-bar{position:fixed;left:0;right:0;bottom:0;z-index:45;background:#fff;border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom));display:flex;gap:8px;transform:translateY(110%);transition:transform var(--t);box-shadow:0 -10px 30px -18px rgba(0,0,0,.35)}
+.mobile-bar.is-visible{transform:none}
+.mobile-bar .btn{flex:1;min-height:52px;padding:10px 12px;font-size:1rem}
+.mobile-bar .btn-wa{flex:0 0 56px;padding:0;border-color:var(--line);background:#fff}
+@media (min-width:860px){.mobile-bar{display:none}}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 18px;border-radius:var(--r);font-size:.9375rem;z-index:90;max-width:90vw}
+
+
+@media print{.site-header,.mobile-bar,.review-banner{display:none}}
+
+  /* Revisão mobile Opimed */
+  @media (max-width: 599px) {
+    .btn { min-width: 0; max-width: 100%; white-space: normal; text-align: center; }
+    .btn svg { flex-shrink: 0; }
+    .field, .lead-form, .lead-form > *, .form-panel, .final-card { min-width: 0; }
+    .field input, .field select { min-width: 0; max-width: 100%; font-size: 1rem; }
+    .form-panel .legal, .lead-form .legal, .site-footer a { overflow-wrap: anywhere; }
+    .form-panel, .final-card { padding: clamp(16px, 4.5vw, 24px); }
+    body:has(.lead-form :is(input, select):focus) :is(.sticky-cta, .mobile-bar) {
+      visibility: hidden;
+    }
+  }
+
+  @media (max-width: 859px) {
+    .mobile-bar {
+      padding-left: max(12px, env(safe-area-inset-left));
+      padding-right: max(12px, env(safe-area-inset-right));
+    }
+    .mobile-bar .btn:not(.btn-wa) { min-width: 0; }
+    .mobile-bar .btn-wa { flex-basis: 48px; }
+  }
+  @media (max-width: 599px) {
+    :root { --gutter: clamp(16px, 5vw, 24px); }
+    .sec { padding-block: clamp(40px, 10vw, 60px); }
+    .hero-grid, .brands-grid, .seven-grid, .about-grid, .faq-grid, .final-grid { grid-template-columns: minmax(0,1fr); }
+    .hero { padding: 14px 0 32px; }
+    .hero-grid { gap: 14px; }
+    .hero h1 { font-size: clamp(2rem, 9vw, 2.75rem); line-height: 1.02; }
+    .offer { margin-top: 9px; }
+    .offer strong { font-size: clamp(2rem, 10vw, 2.65rem); }
+    .scarcity, .scarcity[data-ativa="true"] { gap: 8px; margin-top: 13px; padding: 6px 12px 6px 6px; font-size: .9375rem; border-radius: 16px; }
+    .scarcity [data-scarcity-text] { min-width: 0; overflow-wrap: anywhere; }
+    .scarcity[data-ativa="true"] .pin { width: 28px; height: 28px; }
+    .quiz { min-width: 0; padding: 14px 14px 10px; }
+    .qz-q { font-size: clamp(1.1875rem, 5.65vw, 1.375rem); }
+    .qz-yn { grid-template-columns: repeat(2,minmax(0,1fr)); margin-top: 12px; }
+    .qz-btn { min-height: 54px; }
+    .trust { gap: 6px; }
+    .trust li { max-width: 100%; }
+    .orbit, .brand-duo, .week { grid-template-columns: repeat(2,minmax(0,1fr)); }
+    .orbit { gap: 10px; }
+    .attr, .attr .tx, .brand-card, .brand-card .logo, .week li { min-width: 0; }
+    .attr { padding: 12px 10px; }
+    .attr b, .attr .tx, .week li b { overflow-wrap: anywhere; }
+    .attr b { font-size: .975rem; }
+    .brand-card { gap: 8px; padding: 12px 10px; }
+    .brand-card .logo { max-width: 100%; }
+    .brand-card .logo img { max-width: 100%; object-fit: contain; }
+    .seven-num { font-size: clamp(6rem, 26vw, 9rem); line-height: .85; margin-left: 0; }
+    .week li { padding: 12px 10px; }
+    .about-grid { gap: 24px; }
+    .stats { gap: 16px 24px; }
+    .finder { padding: 16px; }
+    .final-grid { gap: 24px; }
+    .final h2 { font-size: clamp(2rem, 9vw, 2.75rem); line-height: 1.06; }
+    .final-card { padding: clamp(16px, 4.5vw, 24px); }
+  }
+  @media (max-width: 360px) {
+    .header-inner { height: 54px; }
+    .hero h1 { max-width: none; }
+    .offer { font-size: 1.0625rem; }
+    .hero .offer strong { font-size: 1.85rem; }
+    .qz-nav { gap: 4px 8px; flex-wrap: wrap; }
+  }
+</style>
+<style id="ajustes-3ads">
+/* =========================================================
+   AJUSTES 3ADS | pente fino de layout (10/12/2026)
+   Só apresentação: nenhum texto, script ou configuração alterado.
+   Mesmo bloco aplicado na LP Ofertas (adaptado às classes de lá).
+   ========================================================= */
+
+/* 1. Tipografia: quebra equilibrada (evita palavra sozinha na última linha) */
+h1, h2, h3, .qz-q { text-wrap: balance; }
+.lead, .care-intro, .qz-sub, .faq .answer, .seven .small, .units-result p { text-wrap: pretty; }
+
+/* 2. Cabeçalho e rodapé: o PNG do logotipo tem ~45% de respiro interno; 34px deixava a marca ilegível */
+.brand img { height: 44px; }
+.site-footer .brand-neg img { height: 44px; }
+@media (max-width: 599px) { .brand img { height: 40px; } }
+
+/* 3. Fotos: os arquivos trazem moldura transparente arredondada (aparecia uma faixa bege em volta)
+      e a foto institucional traz o logotipo Opimed aplicado no canto (aparecia ao lado do selo 1989).
+      Recorte só por CSS, sem alterar os arquivos. */
+.hero-photo .frame img { transform: scale(1.14); }
+.about-photo .frame img { transform: scale(1.24); transform-origin: 70% 20%; }
+
+/* 4. Formulário: estado de hover nos campos (mesmo comportamento da LP Ofertas) */
+.field input:hover, .field select:hover { border-color: var(--ink-3); }
+.field input::placeholder { color: #8A8F96; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="M7.5 12.5l3 3 6-6.5" fill="none" stroke="#1E2329" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-ok" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4.2A8 8 0 1 1 20 12z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 11h6M9 14h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.1-7-11.5A7 7 0 0 1 19 9.5C19 14.9 12 21 12 21z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><circle cx="12" cy="9.5" r="2.4" fill="currentColor"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v6M12 16.5v.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-redo" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4h4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M8 3v4M16 3v4M3.5 10h17"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="3.6"/><path d="M5 20a7 7 0 0 1 14 0"/></symbol>
+  <symbol id="i-ia" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="6" y="6" width="12" height="12" rx="2.5"/><path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3"/><path d="M10 14l2-5 2 5M10.7 12.4h2.6"/></symbol>
+  <symbol id="i-bat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="7" width="16" height="10" rx="2"/><path d="M21 10.5v3"/><path d="M11.5 9l-2 3.2h3L10.5 15" stroke-linecap="round"/></symbol>
+  <symbol id="i-bt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7l10 10-5 4V3l5 4L7 17"/></symbol>
+  <symbol id="i-app" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10 18.5h4M9.5 9h5M9.5 12h3"/></symbol>
+  <symbol id="i-drop" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3s6 6.4 6 10.6A6 6 0 0 1 6 13.6C6 9.4 12 3 12 3z"/><path d="M9.5 14.5a2.5 2.5 0 0 0 2.5 2.5" stroke-linecap="round"/></symbol>
+  <symbol id="i-ear" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M7 9.5a5 5 0 0 1 10 0c0 3-3 3.5-3 6.5a3 3 0 0 1-5.5 1.6"/><path d="M10 10a2 2 0 0 1 4 0"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3l7 3v5.5c0 4.4-3 8-7 9.5-4-1.5-7-5.1-7-9.5V6l7-3z"/><path d="M9 12l2.2 2.2L15.5 10" stroke-linecap="round"/></symbol>
+  <symbol id="i-family" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="8" cy="7.5" r="2.8"/><circle cx="16.5" cy="9" r="2.2"/><path d="M3 19a5 5 0 0 1 10 0M13 19a3.8 3.8 0 0 1 7.5 0"/></symbol>
+  <symbol id="i-tv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M9 21h6M8 3l4 3 4-3"/></symbol>
+  <symbol id="i-friends" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h4l-.5 6a1.5 1.5 0 0 1-3 0L7 3zM13 3h4l-.5 6a1.5 1.5 0 0 1-3 0L13 3zM9 10.5V20M15 10.5V20M6.5 20h5M12.5 20h5"/></symbol>
+  <symbol id="i-music" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></symbol>
+  <symbol id="i-work" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M3 12.5h18"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M5 3h3.5l1.5 4.5-2 1.5a12 12 0 0 0 7 7l1.5-2 4.5 1.5V19a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></symbol>
+  <symbol id="i-wave" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 12h2M7 8v8M11 5v14M15 8v8M19 10v4M21 12h0"/></symbol>
+  <symbol id="i-choice" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6.5" cy="6.5" r="3"/><circle cx="17.5" cy="6.5" r="3"/><path d="M6.5 9.5v2a3 3 0 0 0 3 3h5a3 3 0 0 0 3-3v-2M12 14.5V21"/></symbol>
+  <symbol id="i-tune" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.3 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/></symbol>
+  <symbol id="i-tool" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 6.5a4 4 0 0 0 5 5l-8.5 8.5a2.1 2.1 0 0 1-3-3l8.5-8.5a4 4 0 0 0-2-2z"/></symbol>
+  <symbol id="i-waves" viewBox="0 0 1440 320" preserveAspectRatio="none"><g fill="none" stroke="currentColor" stroke-width="1.4"><path d="M0 180 C 180 110, 360 250, 540 180 S 900 110, 1080 180 S 1320 250, 1440 180"/><path d="M0 200 C 180 130, 360 270, 540 200 S 900 130, 1080 200 S 1320 270, 1440 200" opacity=".8"/><path d="M0 220 C 180 150, 360 290, 540 220 S 900 150, 1080 220 S 1320 290, 1440 220" opacity=".6"/><path d="M0 240 C 180 170, 360 310, 540 240 S 900 170, 1080 240 S 1320 310, 1440 240" opacity=".45"/><path d="M0 160 C 180 90, 360 230, 540 160 S 900 90, 1080 160 S 1320 230, 1440 160" opacity=".6"/></g></symbol>
+</svg>
+
+<a class="skip" href="#teste">Ir para o questionário</a>
+
+<div class="review-banner" id="review-banner" hidden>
+  <div class="wrap">
+    <span><strong>Modo de revisão.</strong> <span class="rb-long">Nada é enviado e nenhuma conversão é registrada. Itens em roxo dependem de confirmação. </span><span id="review-count"></span></span>
+    
+  </div>
+</div>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="#inicio" aria-label="Opimed Auditiva, voltar ao início" data-logo="header"><span class="wordmark">Opimed<small>Auditiva</small></span></a>
+    <div class="header-actions js-only">
+      <a class="wa-link" href="#" data-whatsapp data-posicao="cabecalho" hidden><svg aria-hidden="true"><use href="#i-chat"/></svg><span>Tire suas dúvidas pelo WhatsApp</span></a>
+      <a class="btn btn-gold" href="#teste" data-acao="teste" data-posicao="cabecalho">Quero testar gratuitamente</a>
+    </div>
+  </div>
+</header>
+
+<main id="conteudo">
+
+<!-- ===== 01. PRIMEIRA DOBRA (creme) ===== -->
+<section class="hero" id="inicio" aria-labelledby="hero-title">
+  <div class="waves" aria-hidden="true"><svg><use href="#i-waves"/></svg></div>
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <h1 id="hero-title">Experimente ouvir melhor.</h1>
+      <p class="offer" data-oferta>Teste gratuito por <strong>7 dias.</strong></p>
+      <p class="scarcity" data-scarcity data-ativa="true"><span class="pin" aria-hidden="true"><svg><use href="#i-pin"/></svg></span><span data-scarcity-text>Vagas limitadas.</span></p>
+      <ul class="trust trust-desk" aria-label="Sobre a Opimed">
+        <li><span class="ic" aria-hidden="true"><svg><use href="#i-cal"/></svg></span>Desde 1989</li>
+        <li><span class="ic" aria-hidden="true"><svg><use href="#i-layers"/></svg></span>Diferentes marcas</li>
+        <li><span class="ic" aria-hidden="true"><svg><use href="#i-user"/></svg></span>Orientação de fonoaudiólogos</li>
+      </ul>
+    </div>
+    <div class="hero-side">
+      <figure class="media hero-photo" data-img="hero" data-img-eager="true"><div class="frame"></div></figure>
+      <div class="quiz" id="teste" tabindex="-1" aria-label="Três perguntas rápidas sobre o teste gratuito">
+        <div class="nojs-only">
+          <p class="qz-chip">Teste gratuito por 7 dias</p>
+          <h2 class="qz-q" style="margin-top:8px">Quer testar um aparelho auditivo gratuitamente?</h2>
+          <p style="margin-top:10px;color:var(--ink-2)">Fale com a nossa equipe pelos canais oficiais indicados no rodapé.</p>
+        </div>
+        <div class="js-only" data-quiz>
+          <div class="qz-top" data-qz-top><span class="qz-chip">3 perguntas rápidas</span><span class="qz-prog" aria-hidden="true"><i class="on"></i><i></i><i></i></span><span class="qz-count">1/3</span></div>
+          <div data-qz-view>
+            <h2 class="qz-q">Você tem dificuldade para acompanhar conversas em ambientes com ruído?</h2>
+            <div class="qz-yn"><button class="qz-btn" type="button" aria-pressed="false">Sim</button><button class="qz-btn" type="button" aria-pressed="false">Não</button></div>
+          </div>
+          <div class="qz-foot" data-qz-foot></div>
+        </div>
+        <div class="sr-only" aria-live="polite" aria-atomic="true" id="qz-live"></div>
+      </div>
+      <ul class="trust trust-mob" aria-label="Sobre a Opimed">
+        <li><span class="ic" aria-hidden="true"><svg><use href="#i-cal"/></svg></span>Desde 1989</li>
+        <li><span class="ic" aria-hidden="true"><svg><use href="#i-layers"/></svg></span>Diferentes marcas</li>
+        <li><span class="ic" aria-hidden="true"><svg><use href="#i-user"/></svg></span>Orientação de fonoaudiólogos</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 02. TECNOLOGIA (escura, produto ao centro) ===== -->
+<section class="sec dark tech" id="tecnologia" aria-labelledby="tec-title">
+  <div class="waves" aria-hidden="true"><svg><use href="#i-waves"/></svg></div>
+  <div class="wrap">
+    <div class="tech-head" data-reveal>
+      <p class="eyebrow">Tecnologia auditiva</p>
+      <h2 id="tec-title">Esqueça o aparelho auditivo que você conhece.</h2>
+      <p class="lead">Os aparelhos de hoje são discretos, recarregáveis e conectados ao seu celular.</p>
+    </div>
+    <div class="orbit">
+      <div class="attr l" data-reveal><span class="ic" aria-hidden="true"><svg><use href="#i-ia"/></svg></span><span class="tx"><b>Inteligência artificial<sup>*</sup></b><span>Ajuste automático ao ambiente</span></span></div>
+      <div class="core"><figure class="media" data-img="produto"><div class="frame contain"></div></figure></div>
+      <div class="attr" data-reveal><span class="ic" aria-hidden="true"><svg><use href="#i-bat"/></svg></span><span class="tx"><b>Recarregáveis</b><span>Carregue como o celular</span></span></div>
+      <div class="attr l" data-reveal><span class="ic" aria-hidden="true"><svg><use href="#i-bt"/></svg></span><span class="tx"><b>Conectividade</b><span>Chamadas, música e vídeos</span></span></div>
+      <div class="attr" data-reveal><span class="ic" aria-hidden="true"><svg><use href="#i-app"/></svg></span><span class="tx"><b>Controle pelo celular</b><span>Volume e programas no app</span></span></div>
+      <div class="attr l" data-reveal><span class="ic" aria-hidden="true"><svg><use href="#i-ear"/></svg></span><span class="tx"><b>Discrição</b><span>Formatos compactos</span></span></div>
+      <div class="attr" data-reveal><span class="ic" aria-hidden="true"><svg><use href="#i-drop"/></svg></span><span class="tx"><b>Água e poeira<sup>*</sup></b><span>Mais resistência no dia a dia</span></span></div>
+      <div class="attr attr-g" data-reveal><span class="ic" aria-hidden="true"><svg><use href="#i-shield"/></svg></span><span class="tx"><b>Garantia<sup>**</sup></b><span data-slot="garantia">Conforme fabricante e modelo</span></span></div>
+    </div>
+    <p class="note">Recursos variam conforme modelo e fabricante. *Em modelos selecionados. **Conforme o modelo e as condições vigentes.</p>
+    <span class="rev-note" data-rev-only style="margin-left:auto;margin-right:auto">Validar com o portfólio vigente quais recursos aparecem sem asterisco e a forma de comunicar a garantia.</span>
+  </div>
+</section>
+
+<!-- ===== 03. MULTIMARCAS (branca) ===== -->
+<section class="sec" id="marcas" aria-labelledby="marcas-title">
+  <div class="wrap brands-grid">
+    <div data-reveal>
+      <p class="eyebrow">Multimarcas</p>
+      <h2 id="marcas-title">Mais de uma tecnologia. Uma escolha que faz sentido para você.</h2>
+      <p class="lead">Na Opimed, você conhece e experimenta tecnologias de diferentes marcas, com orientação especializada para escolher a mais adequada a você.</p>
+      <div class="cta-row"><a class="btn btn-gold" href="#teste" data-acao="teste" data-posicao="secao_marcas">Quero testar gratuitamente</a></div>
+    </div>
+    <div data-reveal>
+      <div class="brand-duo js-only" data-marcas></div>
+      <p class="note" style="margin-top:14px">Marcas conforme portfólio vigente e unidade.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 04. SETE DIAS (dourada) ===== -->
+<section class="sec seven" id="experimentacao" aria-labelledby="exp-title">
+  <div class="waves" aria-hidden="true"><svg><use href="#i-waves"/></svg></div>
+  <div class="wrap seven-grid">
+    <div class="seven-num" aria-hidden="true">7</div>
+    <div>
+      <p class="eyebrow">Teste gratuito</p>
+      <h2 id="exp-title"><span class="sr-only">7 </span>dias para experimentar ouvir melhor na sua rotina.</h2>
+      <p class="small">Durante os 7 dias de teste gratuito, experimente o aparelho em situações que fazem parte da sua rotina.</p>
+      <ul role="list" class="week" data-week aria-label="Momentos para experimentar">
+        <li><svg aria-hidden="true"><use href="#i-family"/></svg><b>Conversas em família</b></li>
+        <li><svg aria-hidden="true"><use href="#i-tv"/></svg><b>Televisão</b></li>
+        <li><svg aria-hidden="true"><use href="#i-friends"/></svg><b>Encontros com amigos</b></li>
+        <li><svg aria-hidden="true"><use href="#i-music"/></svg><b>Música</b></li>
+        <li><svg aria-hidden="true"><use href="#i-work"/></svg><b>Trabalho</b></li>
+        <li><svg aria-hidden="true"><use href="#i-sun"/></svg><b>Passeios</b></li>
+        <li><svg aria-hidden="true"><use href="#i-phone"/></svg><b>Ligações</b></li>
+      </ul>
+      <p class="small" data-slot="condicoesTeste">Condições e critérios do teste apresentados no atendimento.</p>
+      <div class="cta-row">
+        <a class="btn btn-ink" href="#teste" data-acao="teste" data-posicao="secao_experimentacao">Quero testar gratuitamente</a>
+        <a class="wa-link js-only" href="#" data-whatsapp data-posicao="secao_experimentacao" hidden><svg aria-hidden="true"><use href="#i-chat"/></svg><span>Tire suas dúvidas pelo WhatsApp</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 05. CUIDADO OPIMED (branca) ===== -->
+<section class="sec" id="como-funciona" aria-labelledby="como-title">
+  <div class="wrap">
+    <div class="care-head" data-reveal>
+      <p class="eyebrow">Atendimento Opimed</p>
+      <h2 id="como-title">Mais do que um aparelho auditivo, um cuidado com você.</h2>
+      <p class="care-intro">Desde 1989, a Opimed oferece atendimento especializado em saúde auditiva. A avaliação da audição ajuda a orientar a escolha da tecnologia de acordo com a sua rotina.</p>
+      <span class="rev-note" data-rev-only>Oferta, critérios e atividades do atendimento a confirmar com Operações e fonoaudiologia (guia, seção 6).</span>
+    </div>
+    <ul class="journey" role="list">
+      <li data-reveal><span class="dot" aria-hidden="true"><svg><use href="#i-wave"/></svg></span><div><h3>Avaliação da audição</h3><p>Entendemos sua audição e sua rotina.</p></div></li>
+      <li data-reveal><span class="dot" aria-hidden="true"><svg><use href="#i-choice"/></svg></span><div><h3>Escolha orientada</h3><p>Você compara tecnologias com apoio profissional.</p></div></li>
+      <li class="hl" data-reveal><span class="dot" aria-hidden="true"><svg><use href="#i-heart"/></svg></span><div><h3>Experimentação <span class="tag">7 dias grátis</span></h3><p>Você testa no seu dia a dia.</p></div></li>
+      <li data-reveal><span class="dot" aria-hidden="true"><svg><use href="#i-tune"/></svg></span><div><h3>Adaptação e ajustes</h3><p>Ajustes conforme a sua experiência.</p></div></li>
+      <li data-reveal><span class="dot" aria-hidden="true"><svg><use href="#i-shield"/></svg></span><div><h3>Acompanhamento</h3><p data-slot="acompanhamento">Cuidado contínuo depois da escolha.</p></div></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ===== 06. OPIMED E UNIDADES (creme) ===== -->
+<section class="sec cream about" id="unidades" aria-labelledby="about-title">
+  <div class="wrap about-grid">
+    <div class="about-photo" data-reveal>
+      <figure class="media" data-img="atendimento"><div class="frame"></div></figure>
+      <div class="since"><span>Desde</span><b>1989</b></div>
+    </div>
+    <div data-reveal>
+      <p class="eyebrow">Sobre a Opimed</p>
+      <h2 id="about-title">Perto de você, do teste ao acompanhamento.</h2>
+      <div class="stats js-only" data-stats></div>
+      <ul class="perks">
+        <li><span class="ic" aria-hidden="true"><svg><use href="#i-tune"/></svg></span>Adaptação personalizada</li>
+        <li><span class="ic" aria-hidden="true"><svg><use href="#i-heart"/></svg></span>Acompanhamento especializado</li>
+        <li><span class="ic" aria-hidden="true"><svg><use href="#i-tool"/></svg></span>Assistência técnica e manutenção</li>
+      </ul>
+      <div class="finder js-only">
+        <h3>Encontre a Opimed na sua cidade</h3>
+        <div class="field"><label for="cidade-unidades" class="sr-only">Sua cidade</label><select id="cidade-unidades" data-select-cidade="unidades"></select></div>
+        <div class="units-result" data-units-result hidden aria-live="polite"></div>
+      </div>
+      <p class="nojs-only" style="margin-top:20px">Fale com a nossa equipe pelos canais oficiais indicados no rodapé.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 07. PERGUNTAS FREQUENTES (branca) ===== -->
+<section class="sec" id="perguntas" aria-labelledby="faq-title">
+  <div class="wrap faq-grid">
+    <div><p class="eyebrow">Dúvidas</p><h2 id="faq-title">Perguntas frequentes</h2></div>
+    <div class="faq">
+      <details id="faq-gratis"><summary>O teste é mesmo gratuito?</summary>
+        <div class="answer"><p>Sim. Você pode testar um aparelho auditivo gratuitamente por 7 dias.</p><p data-slot="condicoesTesteFaq">Nossa equipe explica as condições e os critérios do teste no atendimento.</p></div></details>
+      <details id="faq-compra"><summary>Preciso comprar depois do teste?</summary>
+        <div class="answer"><p data-slot="faqCompra">Nossa equipe explica como funciona o teste e as condições aplicáveis, para você decidir com tranquilidade.</p></div></details>
+      <details id="faq-questionario"><summary>O questionário avalia a minha audição?</summary>
+        <div class="answer"><p>Não. As perguntas ajudam você a refletir sobre o seu dia a dia e não substituem uma avaliação profissional.</p></div></details>
+      <details id="faq-marcas"><summary>Posso conhecer aparelhos de marcas diferentes?</summary>
+        <div class="answer"><p>Sim, conforme o portfólio vigente e a unidade, com orientação especializada na escolha.</p></div></details>
+      <details id="faq-familiar"><summary>Posso solicitar o teste para um familiar?</summary>
+        <div class="answer"><p>Sim. Deixe o seu contato e nossa equipe orienta como funciona o atendimento.</p></div></details>
+      <details id="faq-preco"><summary>Quanto custa um aparelho auditivo?</summary>
+        <div class="answer"><p>Os valores variam conforme modelo e tecnologia. Nossa equipe apresenta as opções e as formas de pagamento.</p>
+          <p class="js-only" data-destino-wrap="lpAcessibilidade" hidden><a href="#" data-destino="lpAcessibilidade" data-posicao="faq_preco">Conhecer as condições de pagamento</a></p></div></details>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 08. CONVERSÃO FINAL (escura) ===== -->
+<section class="sec dark final" id="comecar" aria-labelledby="final-title">
+  <div class="waves" aria-hidden="true"><svg><use href="#i-waves"/></svg></div>
+  <div class="final-num" aria-hidden="true">7</div>
+  <div class="wrap final-grid">
+    <div>
+      <h2 id="final-title">Experimente ouvir melhor.</h2>
+      <p class="offer">Teste gratuito por <strong>7 dias.</strong></p>
+      <p class="scarcity" data-scarcity data-ativa="true"><span class="pin" aria-hidden="true"><svg><use href="#i-pin"/></svg></span><span data-scarcity-text>Vagas limitadas.</span></p>
+    </div>
+    <div class="js-only" data-final></div>
+    <div class="nojs-only"><a class="btn btn-gold" href="#unidades">Quero testar gratuitamente</a></div>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer" aria-labelledby="footer-title">
+  <h2 id="footer-title" class="sr-only">Informações institucionais</h2>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div><span class="brand-neg" data-logo="footer"><span class="wordmark">Opimed<small>Auditiva</small></span></span>
+        <p style="margin-top:14px;max-width:34ch">Soluções auditivas e cuidado especializado desde 1989.</p></div>
+      <div><h3>Contato</h3><ul data-footer-contatos><li>Canais oficiais de atendimento da Opimed.</li></ul></div>
+      <div><h3>Informações</h3><ul data-footer-links></ul></div>
+    </div>
+    <div class="footer-legal" data-footer-legal><p>As perguntas desta página não constituem avaliação clínica e não substituem a avaliação de um profissional de saúde auditiva.</p></div>
+  </div>
+</footer>
+
+<div class="mobile-bar js-only" data-mobile-bar aria-hidden="true">
+  <a class="btn btn-gold" href="#teste" data-acao="teste" data-posicao="barra_mobile" tabindex="-1">Quero testar gratuitamente</a>
+  <a class="btn btn-line btn-wa" href="#" data-whatsapp data-posicao="barra_mobile" tabindex="-1" aria-label="Tire suas dúvidas pelo WhatsApp" hidden><svg aria-hidden="true"><use href="#i-chat"/></svg></a>
+</div>
+
+
+
+<!-- =========================================================
+     CONFIGURAÇÃO CENTRALIZADA
+     Itens com "a validar" dependem de confirmação antes da publicação (lista em aValidar e no guia).
+     ========================================================= -->
+<script id="opimed-lp-config">
+window.OPIMED_LP_CONFIG = {
+  versaoPagina: 'lp-experimentacao-v3.1',
+  build: 'tecnico-3ads',
+  modo: 'apresentacao',                      // 'revisao' | 'publicacao' | 'auto' | 'apresentacao'
+  /* 'apresentacao': prévia limpa para a diretoria. Mostra a página como final, usa os valores pendentes como se estivessem validados,
+     simula o envio sem transmitir nada e não carrega GTM. Nunca publicar neste modo. */
+  cidadePadrao: '',            // usada somente no modo 'apresentacao' quando a URL não traz ?cidade=
+  hostsRevisao: ['localhost', '127.0.0.1'],
+
+  oferta: { titulo: 'Teste gratuito por 7 dias.', dias: 7 }, // confirmado pelo Marketing em 03/12/2026
+
+  /* CIDADES (lista da LP de Crédito Acessibilidade; a validar). Personalização apenas do nome da cidade. */
+  cidades: {
+    parametroURL: 'cidade',
+    lista: [
+      { id: 'goiania',     nome: 'Goiânia',     uf: 'GO', apelidos: ['gyn'],               whatsapp: '', lpRegional: '', roteamento: 'goiania' },
+      { id: 'anapolis',    nome: 'Anápolis',    uf: 'GO', apelidos: [],                    whatsapp: '', lpRegional: '', roteamento: 'anapolis' },
+      { id: 'rio-verde',   nome: 'Rio Verde',   uf: 'GO', apelidos: ['rioverde'],          whatsapp: '', lpRegional: '', roteamento: 'rio-verde' },
+      { id: 'itumbiara',   nome: 'Itumbiara',   uf: 'GO', apelidos: [],                    whatsapp: '', lpRegional: '', roteamento: 'itumbiara' },
+      { id: 'catalao',     nome: 'Catalão',     uf: 'GO', apelidos: [],                    whatsapp: '', lpRegional: '', roteamento: 'catalao' },
+      { id: 'brasilia',    nome: 'Brasília',    uf: 'DF', apelidos: ['bsb', 'df'],         whatsapp: '', lpRegional: '', roteamento: 'brasilia' },
+      { id: 'palmas',      nome: 'Palmas',      uf: 'TO', apelidos: [],                    whatsapp: '', lpRegional: '', roteamento: 'palmas' },
+      { id: 'araguaina',   nome: 'Araguaína',   uf: 'TO', apelidos: [],                    whatsapp: '', lpRegional: '', roteamento: 'araguaina' },
+      { id: 'belem',       nome: 'Belém',       uf: 'PA', apelidos: [],                    whatsapp: '', lpRegional: '', roteamento: 'belem' },
+      { id: 'macapa',      nome: 'Macapá',      uf: 'AP', apelidos: [],                    whatsapp: '', lpRegional: '', roteamento: 'macapa' },
+      { id: 'manaus',      nome: 'Manaus',      uf: 'AM', apelidos: [],                    whatsapp: '', lpRegional: '', roteamento: 'manaus' },
+      { id: 'porto-velho', nome: 'Porto Velho', uf: 'RO', apelidos: ['portovelho', 'pvh'], whatsapp: '', lpRegional: '', roteamento: 'porto-velho' },
+      { id: 'fortaleza',   nome: 'Fortaleza',   uf: 'CE', apelidos: ['for'],               whatsapp: '', lpRegional: '', roteamento: 'fortaleza' },
+      { id: 'recife',      nome: 'Recife',      uf: 'PE', apelidos: ['rec'],               whatsapp: '', lpRegional: '', roteamento: 'recife' }
+    ],
+    opcaoOrientacao: { id: 'orientacao', nome: 'Outra cidade', roteamento: 'central' }
+  },
+
+  /* PENDÊNCIAS: em publicação, item não validado não aparece */
+  pendencias: {
+    CONDICOES_TESTE:            { valor: '', validado: false, descricao: 'Condições e critérios do teste de 7 dias' },
+    AUSENCIA_OBRIGACAO_COMPRA:  { valor: 'Não. O teste serve para você conhecer a tecnologia na sua rotina antes de decidir.', validado: false, descricao: 'Ausência de obrigação de compra após o teste' },
+    CONDICOES_GARANTIA:         { valor: 'Garantia Premium de até 5 anos', validado: false, descricao: 'Texto de garantia (do site oficial, igual à LP de Crédito Acessibilidade v3)' },
+    CONDICOES_ACOMPANHAMENTO:   { valor: '', validado: false, descricao: 'Condições de acompanhamento' },
+    NUMERO_PACIENTES_ATENDIDOS: { valor: '+70 mil', validado: false, descricao: 'Pessoas atendidas (o site cita 60 mil na home e 70 mil na página institucional)' },
+    MARCAS_TRABALHADAS:         { valor: 'Widex, Signia', validado: false, descricao: 'Marcas e logotipos (mesmo critério da LP de Crédito Acessibilidade v3)' }
+  },
+  textosCondicionais: {
+    condicoesTeste:    { modelo: '{{CONDICOES_TESTE}}', requer: ['CONDICOES_TESTE'], alternativa: 'Condições e critérios do teste apresentados no atendimento.' },
+    condicoesTesteFaq: { modelo: '{{CONDICOES_TESTE}}', requer: ['CONDICOES_TESTE'], alternativa: 'Nossa equipe explica as condições e os critérios do teste no atendimento.' },
+    faqCompra:         { modelo: '{{AUSENCIA_OBRIGACAO_COMPRA}}', requer: ['AUSENCIA_OBRIGACAO_COMPRA'], alternativa: 'Nossa equipe explica como funciona o teste e as condições aplicáveis, para você decidir com tranquilidade.' },
+    garantia:          { modelo: '{{CONDICOES_GARANTIA}}', requer: ['CONDICOES_GARANTIA'], alternativa: 'Conforme fabricante e modelo' },
+    acompanhamento:    { modelo: '{{CONDICOES_ACOMPANHAMENTO}}', requer: ['CONDICOES_ACOMPANHAMENTO'], alternativa: 'Cuidado contínuo depois da escolha.' }
+  },
+  numeros: [
+    { fixo: '18', legenda: 'unidades' },
+    { chave: 'NUMERO_PACIENTES_ATENDIDOS', legenda: 'pessoas atendidas' }
+  ],
+
+  contatos: {
+    whatsappCentral: '',
+    mensagemWhatsapp: 'Olá! Vim pela página da Opimed e gostaria de tirar dúvidas sobre o teste gratuito de aparelho auditivo.',
+    mensagemWhatsappCidade: 'Olá! Vim pela página da Opimed e gostaria de tirar dúvidas sobre o teste gratuito de aparelho auditivo em {cidade}.'
+  },
+  links: { blog: '', politicaPrivacidade: '', condicoesTeste: '', siteInstitucional: '' },
+  destinos: { lpAcessibilidade: { url: '', publicada: false } },
+  institucional: { razaoSocial: '', cnpj: '', endereco: '', telefone: '', email: '', responsavelTecnico: '' },
+
+  /* IMAGENS E LOGOTIPOS
+     Apontam para o site oficial da Opimed (os mesmos usados na LP de Crédito Acessibilidade v3).
+     A 3ADS deve hospedar cópias otimizadas (WebP/AVIF) no domínio da LP. Se uma imagem falhar, a página mostra o grafismo. */
+  marca: {
+    logoSrc: './ativos/opimed-logo.png',
+    logoAlt: 'Opimed'
+  },
+  marcas: [
+    { nome: 'Widex',  logo: './ativos/widex-logo.png', produto: './ativos/widex-produto.webp', alt: 'Aparelhos auditivos Widex' },
+    { nome: 'Signia', logo: './ativos/signia-logo.png', produto: './ativos/signia-produto.webp', alt: 'Aparelhos auditivos Signia' }
+  ],
+  imagens: {
+    hero:        { src: './ativos/foto-abertura.webp', alt: 'Mulher sorrindo em casa', largura: 1024, altura: 1024, descricao: 'Pessoa madura sorrindo em momento cotidiano (foto oficial do site; ideal: foto de conversa ou encontro)' },
+    produto:     { src: './ativos/signia-produto.webp', alt: 'Par de aparelhos auditivos recarregáveis', largura: 1024, altura: 1024, descricao: 'Imagem oficial de produto, fundo transparente' },
+    atendimento: { src: './ativos/foto-institucional.webp', alt: 'Casal sorrindo abraçado', largura: 1200, altura: 1000, descricao: 'Foto real de atendimento Opimed (ideal) ou pessoas no dia a dia' }
+  },
+
+  formulario: {
+    /* Redação compacta: alterada em relação à v2. A validar pelo jurídico. */
+    avisoPrivacidade: 'Usaremos seus dados para responder à sua solicitação e entrar em contato sobre o atendimento, conforme a {politica}.',
+    avisoPrivacidadeValidado: false,
+    optinPromocional: { exibir: true, texto: 'Quero receber novidades da Opimed (opcional).' }
+  },
+  integracoes: {
+    envio: { endpoint: '', timeoutMs: 15000, campoSucesso: 'ok', headersExtras: {} },
+    gtm: { containerId: '', consentModeDefaultNegado: true },
+    dataLayerNome: 'dataLayer'
+  },
+  atribuicao: {
+    parametros: ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'gclid', 'gbraid', 'wbraid', 'fbclid'],
+    dominiosOpimed: ['opimed.com.br'],
+    persistirSessionStorage: false
+  },
+
+  /* Itens exibidos com o selo "a validar" no modo de revisão */
+  aValidar: ['cidades', 'imagens e logotipos do site oficial', 'marcas', 'garantia', 'pessoas atendidas', 'aviso de privacidade compacto', 'etapas de Como funciona', 'Assistência técnica e manutenção']
+};
+</script>
+
+<script id="opimed-lp-conteudo">
+window.OPIMED_LP_CONTEUDO = {
+  perguntas: [
+    { id: 'p1', texto: 'Você tem dificuldade para acompanhar conversas em ambientes com ruído?' },
+    { id: 'p2', texto: 'Sua audição interfere nas atividades do seu dia a dia?' },
+    { id: 'p3', texto: 'Você gostaria de testar um aparelho auditivo gratuitamente por 7 dias?' }
+  ],
+  conclusoes: {
+    sim:    { titulo: 'Viva essa experiência na Opimed.', texto: 'Conheça diferentes tecnologias e experimente gratuitamente por 7 dias.', botao: 'Solicitar meu teste gratuito', intencao: 'teste_gratuito' },
+    nao:    { titulo: 'Conhecer melhor também é um primeiro passo.', texto: 'Descubra mais sobre audição e as novas tecnologias.', cta: 'Conheça nosso blog', ctaSemBlog: 'Conheça as novas tecnologias', contatoDiscreto: 'Prefere conversar?', botao: 'Quero falar com a equipe', intencao: 'contato_orientacao' },
+    direto: { titulo: 'Seu teste gratuito de 7 dias.', texto: '', botao: 'Solicitar meu teste gratuito', intencao: 'teste_gratuito' },
+    final:  { titulo: 'Solicite seu teste gratuito', botao: 'Solicitar meu teste gratuito', intencao: 'teste_gratuito' }
+  },
+  sucesso: { titulo: 'Recebemos sua solicitação.', texto: 'Vamos falar com você pelo WhatsApp.' }
+};
+</script>
+
+<script id="opimed-lp-app">
+(function () {
+  'use strict';
+  var CFG = window.OPIMED_LP_CONFIG, C = window.OPIMED_LP_CONTEUDO, doc = document;
+  doc.documentElement.classList.remove('no-js'); doc.documentElement.classList.add('js');
+  function $(s, c) { return (c || doc).querySelector(s); }
+  function $$(s, c) { return Array.prototype.slice.call((c || doc).querySelectorAll(s)); }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (ch) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[ch]; }); }
+  function reduz() { return window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches; }
+  function rolar(el) { if (el) el.scrollIntoView({ behavior: reduz() ? 'auto' : 'smooth', block: 'start' }); }
+  function uid() { return (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : 'k' + Date.now().toString(36) + Math.random().toString(36).slice(2, 10); }
+  function ico(id, cls) { return '<svg' + (cls ? ' class="' + cls + '"' : '') + ' aria-hidden="true" focusable="false"><use href="#' + id + '"/></svg>'; }
+
+  var S = { modo: 'publicacao', etapa: 0, respostas: {}, vista: 'pergunta', vistaAnterior: null, iniciou: false, completou: false, transicao: false, formNaoAberto: false, voltando: false,
+    cidadeURL: null, cidadeURLStatus: 'ausente', cidadeSelecionada: null, atribuicao: {}, envio: { emAndamento: false, sucesso: false, chave: null }, formIniciado: {}, simularFalha: false };
+
+  function resolverModo() {
+    var m = CFG.modo;
+    if (m === 'auto') { var h = location.hostname; m = (location.protocol === 'file:' || (CFG.hostsRevisao || []).some(function (x) { return h === x || h.slice(-(x.length + 1)) === '.' + x; })) ? 'revisao' : 'publicacao'; }
+    if (m === 'apresentacao') return 'apresentacao';
+    return m === 'revisao' ? 'revisao' : 'publicacao';
+  }
+  function rev() { return S.modo === 'revisao'; }
+  function demo() { return S.modo === 'apresentacao'; }
+
+  /* ---------- Rastreamento (lista branca; respostas nunca entram) ---------- */
+  var PERMITIDOS = ['step_number', 'cta_id', 'cta_position', 'form_position', 'error_type', 'lead_intent', 'destination', 'campaign_city', 'skip_type'];
+  var dl = CFG.integracoes.dataLayerNome || 'dataLayer'; window[dl] = window[dl] || []; var logEv = [];
+  function track(evento, params) {
+    var p = { event: evento, lp_version: CFG.versaoPagina, lp_mode: S.modo }; params = params || {};
+    Object.keys(params).forEach(function (k) { if (PERMITIDOS.indexOf(k) !== -1 && params[k] != null) p[k] = params[k]; });
+    window[dl].push(p); logEv.push(p);
+    if (/[?&]debug=1/.test(location.search)) console.info('[OpimedLP]', p);
+    doc.dispatchEvent(new CustomEvent('opimedlp:evento', { detail: p }));
+  }
+
+  /* ---------- Cidade pela URL (lista autorizada) ---------- */
+  function normalizar(v) { return String(v || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[\s_+.]+/g, '-').replace(/[^a-z0-9-]/g, '').replace(/-+/g, '-').replace(/^-|-$/g, '').slice(0, 40); }
+  function cidadePorId(id) { return CFG.cidades.lista.filter(function (c) { return c.id === id; })[0] || null; }
+  function resolverCidadeURL() {
+    var bruto = new URLSearchParams(location.search).get(CFG.cidades.parametroURL);
+    if ((bruto == null || bruto === '') && demo() && CFG.cidadePadrao) bruto = CFG.cidadePadrao;
+    if (bruto == null || bruto === '') { S.cidadeURL = null; S.cidadeURLStatus = 'ausente'; return; }
+    var n = normalizar(bruto);
+    var c = CFG.cidades.lista.filter(function (x) { return x.id === n || normalizar(x.nome) === n || (x.apelidos || []).indexOf(n) !== -1; })[0];
+    S.cidadeURL = c ? c.id : null; S.cidadeURLStatus = c ? 'valida' : 'invalida';
+    if (c && !S.cidadeSelecionada) S.cidadeSelecionada = c.id;
+  }
+  function textoChamada() {
+    var c = cidadePorId(S.cidadeURL);
+    return { texto: c ? 'Vagas limitadas em ' + c.nome + '.' : 'Vagas limitadas.', ativa: true };
+  }
+  function aplicarChamada() {
+    var t = textoChamada();
+    $$('[data-scarcity]').forEach(function (el) { $('[data-scarcity-text]', el).textContent = t.texto; el.setAttribute('data-ativa', 'true'); });
+  }
+
+  /* ---------- Atribuição ---------- */
+  function capturarAtribuicao() {
+    var q = new URLSearchParams(location.search), a = {}, k = 'opimed_lp_atrib', salvo = null;
+    if (CFG.atribuicao.persistirSessionStorage) { try { salvo = JSON.parse(sessionStorage.getItem(k) || 'null'); } catch (e) { salvo = null; } }
+    CFG.atribuicao.parametros.forEach(function (p) { var v = q.get(p); if (v) a[p] = v.replace(/[<>"'`]/g, '').slice(0, 150); });
+    if (!Object.keys(a).length && salvo) a = salvo;
+    if (CFG.atribuicao.persistirSessionStorage && Object.keys(a).length) { try { sessionStorage.setItem(k, JSON.stringify(a)); } catch (e) {} }
+    S.atribuicao = a;
+  }
+  function ehOpimed(url) { try { var u = new URL(url, location.href); return u.origin === location.origin || CFG.atribuicao.dominiosOpimed.some(function (d) { return u.hostname === d || u.hostname.slice(-(d.length + 1)) === '.' + d; }); } catch (e) { return false; } }
+  function decorar(url) {
+    if (!url || url.charAt(0) === '#' || !ehOpimed(url)) return url;
+    var u = new URL(url, location.href);
+    Object.keys(S.atribuicao).forEach(function (k) { if (!u.searchParams.has(k)) u.searchParams.set(k, S.atribuicao[k]); });
+    if (S.cidadeURL && !u.searchParams.has(CFG.cidades.parametroURL)) u.searchParams.set(CFG.cidades.parametroURL, S.cidadeURL);
+    return u.toString();
+  }
+
+  /* ---------- Pendências ---------- */
+  function pend(k) { var p = CFG.pendencias[k] || { valor: '', validado: false }; return (demo() && p.valor) ? { valor: p.valor, validado: true } : p; }
+  function marcador(k) { var p = pend(k); return '<span class="pend" title="Pendente de validação: ' + esc(k) + '">' + (p.valor ? esc(p.valor) : '[[' + esc(k) + ']]') + '</span>'; }
+  function textoCond(id) {
+    var t = CFG.textosCondicionais[id]; if (!t) return null;
+    if (t.requer.every(function (k) { return pend(k).validado; })) return esc(t.modelo.replace(/\{\{(\w+)\}\}/g, function (_, k) { return pend(k).valor; }));
+    if (rev()) return t.modelo.split(/(\{\{\w+\}\})/).map(function (s) { var m = s.match(/^\{\{(\w+)\}\}$/); return m ? marcador(m[1]) : esc(s); }).join('');
+    return t.alternativa ? esc(t.alternativa) : null;
+  }
+  function aplicarSlots() {
+    $$('[data-slot]').forEach(function (el) { var h = textoCond(el.getAttribute('data-slot')); el.hidden = !h; el.innerHTML = h || ''; });
+    $$('[data-rev-only]').forEach(function (el) { el.hidden = !rev(); });
+  }
+
+  /* ---------- Imagens (com fallback se o arquivo não carregar) ---------- */
+  function vazio(fr, k, desc) {
+    fr.innerHTML = rev() ? '<div class="ph" role="img" aria-label="Espaço reservado para imagem"><b>Imagem oficial a confirmar</b><span>' + esc(desc || k) + '</span></div>' : '<div class="ph-empty" aria-hidden="true"><svg><use href="#i-waves"/></svg></div>';
+  }
+  function imgHTML(src, alt, w, h, eager) { return '<img src="' + esc(src) + '" alt="' + esc(alt || '') + '"' + (w ? ' width="' + w + '" height="' + h + '"' : '') + ' ' + (eager ? 'fetchpriority="high"' : 'loading="lazy"') + ' decoding="async">'; }
+  function aplicarImagens() {
+    $$('[data-img]').forEach(function (fig) {
+      var k = fig.getAttribute('data-img'), im = CFG.imagens[k] || {}, fr = $('.frame', fig); if (!fr) return;
+      if (!im.src) { vazio(fr, k, im.descricao); return; }
+      fr.innerHTML = imgHTML(im.src, im.alt, im.largura, im.altura, !!fig.getAttribute('data-img-eager'));
+      var img = $('img', fr); img.addEventListener('error', function () { vazio(fr, k, im.descricao); });
+    });
+    $$('[data-logo]').forEach(function (el) {
+      var footer = el.getAttribute('data-logo') === 'footer', src = CFG.marca.logoSrc, wm = '<span class="wordmark">Opimed<small>Auditiva</small></span>';
+      if (!src) { el.innerHTML = wm; return; }
+      el.innerHTML = '<img src="' + esc(src) + '" alt="' + esc(CFG.marca.logoAlt) + '" height="34">';
+      var img = $('img', el); img.addEventListener('error', function () { el.innerHTML = wm; });
+    });
+    var box = $('[data-marcas]');
+    if (box) {
+      var p = pend('MARCAS_TRABALHADAS'), h = '';
+      if (p.validado || rev()) {
+        CFG.marcas.forEach(function (m) {
+          h += '<div class="brand-card"><figure class="media"><div class="frame contain">' + imgHTML(m.produto, m.alt, 600, 600, false) + '</div></figure><div class="logo">' + (m.logo ? '<img src="' + esc(m.logo) + '" alt="' + esc(m.nome) + '" loading="lazy">' : esc(m.nome)) + '</div></div>';
+        });
+        h += '<p class="brand-plus">Conheça, compare e escolha</p>';
+        if (!p.validado) h += '<span class="rev-badge" style="grid-column:1/-1;justify-self:center">Marcas e logotipos a validar</span>';
+      } else {
+        h = '<div class="brand-card" style="grid-column:1/-1"><figure class="media" style="width:100%"><div class="frame" style="aspect-ratio:16/9"><div class="ph-empty"><svg><use href="#i-waves"/></svg></div></div></figure><div class="logo">Diferentes fabricantes</div></div>';
+      }
+      box.innerHTML = h;
+      $$('.brand-card', box).forEach(function (card, i) {
+        var m = CFG.marcas[i]; if (!m) return;
+        var pi = $('.frame img', card), li = $('.logo img', card);
+        if (pi) pi.addEventListener('error', function () { pi.parentNode.innerHTML = '<div class="ph-empty"><svg><use href="#i-waves"/></svg></div>'; });
+        if (li) li.addEventListener('error', function () { li.parentNode.textContent = m.nome; });
+      });
+    }
+  }
+
+  /* ---------- Contatos e destinos ---------- */
+  function numeroWA(cid) { var c = cidadePorId(cid); return (c && c.whatsapp) || CFG.contatos.whatsappCentral || ''; }
+  function waDisponivel(cid) { return !!numeroWA(cid) || rev() || demo(); }
+  function urlWA(cid) {
+    var n = numeroWA(cid); if (!n) return '#';
+    var c = cidadePorId(cid), msg = c ? CFG.contatos.mensagemWhatsappCidade.replace('{cidade}', c.nome) : CFG.contatos.mensagemWhatsapp;
+    return 'https://wa.me/' + n.replace(/\D/g, '') + '?text=' + encodeURIComponent(msg);
+  }
+  function cidadeContato() { return S.cidadeSelecionada && S.cidadeSelecionada !== CFG.cidades.opcaoOrientacao.id ? S.cidadeSelecionada : S.cidadeURL; }
+  function linkWA(pos, rotulo, cid) {
+    if (!waDisponivel(cid)) return '';
+    var n = numeroWA(cid);
+    return '<a class="wa-link" href="' + esc(urlWA(cid)) + '"' + (n ? ' target="_blank" rel="noopener"' : '') + ' data-whatsapp data-posicao="' + esc(pos) + '">' + ico('i-chat') + '<span>' + esc(rotulo || 'Tire suas dúvidas pelo WhatsApp') + '</span></a>' + ((!n && rev()) ? ' <span class="rev-badge">Número pendente</span>' : '');
+  }
+  function envioDisponivel() {
+    if (rev() || demo()) return true;
+    if (!CFG.links.politicaPrivacidade || !CFG.formulario.avisoPrivacidadeValidado) return false;
+    return typeof window.OPIMED_LP_ENVIAR === 'function' || !!CFG.integracoes.envio.endpoint;
+  }
+  function contatoDisponivel() { return envioDisponivel() || waDisponivel(cidadeContato()); }
+  function destinoOk(k) { var d = CFG.destinos[k]; return !!(d && d.url && d.publicada); }
+  function aplicarEstaticos() {
+    var cid = cidadeContato();
+    $$('a[data-whatsapp]').forEach(function (a) {
+      if (a.closest('[data-quiz],[data-final],[data-units-result],[data-footer-contatos]')) return;
+      a.hidden = !waDisponivel(cid); a.href = urlWA(cid);
+      if (numeroWA(cid)) { a.target = '_blank'; a.rel = 'noopener'; } else a.removeAttribute('target');
+    });
+    $$('[data-acao="teste"]').forEach(function (a) { a.hidden = !contatoDisponivel(); });
+    $$('[data-destino]').forEach(function (a) { var k = a.getAttribute('data-destino'), ok = destinoOk(k), w = a.closest('[data-destino-wrap]'); if (w) w.hidden = !ok; a.hidden = !ok; if (ok) a.href = decorar(CFG.destinos[k].url); });
+  }
+
+  /* ---------- Questionário ---------- */
+  var elQ, elView, elTop, elFoot, elLive;
+  function anunciar(m) { elLive.textContent = ''; setTimeout(function () { elLive.textContent = m; }, 60); }
+  function renderTopo() {
+    var n = S.vista === 'pergunta' ? S.etapa + 1 : C.perguntas.length, bars = '';
+    for (var i = 0; i < C.perguntas.length; i++) bars += '<i class="' + (i < n ? 'on' : '') + '"></i>';
+    elTop.innerHTML = '<span class="qz-chip">' + (S.vista === 'pergunta' ? '3 perguntas rápidas' : esc(CFG.oferta.titulo.replace(/\.$/, ''))) + '</span><span class="qz-prog" aria-hidden="true">' + bars + '</span>' + (S.vista === 'pergunta' ? '<span class="qz-count">' + n + '/' + C.perguntas.length + '</span>' : '');
+  }
+  function classeView() { var c = 'qz-view' + (S.voltando ? ' back' : ''); S.voltando = false; return c; }
+  function renderPergunta() {
+    var p = C.perguntas[S.etapa], sel = S.respostas[p.id];
+    elView.innerHTML = '<div class="' + classeView() + '"><h2 class="qz-q" id="qz-q" tabindex="-1">' + esc(p.texto) + '</h2>' +
+      '<div class="qz-yn" role="group" aria-labelledby="qz-q">' +
+      '<button class="qz-btn" type="button" data-resp="sim" aria-pressed="' + (sel === 'sim') + '">' + ico('i-check', 'ck') + 'Sim</button>' +
+      '<button class="qz-btn" type="button" data-resp="nao" aria-pressed="' + (sel === 'nao') + '">' + ico('i-check', 'ck') + 'Não</button></div></div>';
+  }
+  function renderConclusao() {
+    var sim = S.respostas.p3 === 'sim', k = sim ? C.conclusoes.sim : C.conclusoes.nao;
+    var h = '<div class="' + classeView() + ' qz-result" data-conclusao="' + (sim ? 'sim' : 'nao') + '"><h2 tabindex="-1" id="qz-res">' + esc(k.titulo) + '</h2><p class="qz-sub">' + esc(k.texto) + '</p>';
+    if (sim) {
+      h += '<div data-form-slot></div><div class="qz-alt">' + linkWA('conclusao_teste', null, cidadeContato()) + '</div>';
+    } else {
+      var blog = CFG.links.blog;
+      h += '<div class="cta-row" style="margin-top:16px">' + (blog
+        ? '<a class="btn btn-ink" href="' + esc(decorar(blog)) + '" target="_blank" rel="noopener" data-blog data-posicao="conclusao_conteudo">' + esc(k.cta) + '</a>'
+        : '<a class="btn btn-ink" href="#tecnologia" data-ancora data-posicao="conclusao_conteudo">' + esc(k.ctaSemBlog) + '</a>' + (rev() ? ' <span class="rev-badge">URL do blog pendente</span>' : '')) + '</div>';
+      if (contatoDisponivel()) {
+        h += '<div class="qz-alt" style="margin-top:10px"><span class="note" style="font-size:.9375rem">' + esc(k.contatoDiscreto) + '</span>' + linkWA('conclusao_conteudo', 'WhatsApp', cidadeContato());
+        if (envioDisponivel() && !S.formNaoAberto && !S.envio.sucesso) h += '<button type="button" class="link-btn" style="color:var(--gold-deep)" data-abrir-form-nao>Deixar meu contato</button>';
+        h += '</div>';
+      }
+      h += '<div data-form-slot></div>';
+    }
+    elView.innerHTML = h + '</div>';
+    if (sim) montarForm($('[data-form-slot]', elView), { botao: k.botao, intencao: k.intencao, posicao: 'conclusao_teste' });
+    else if (S.formNaoAberto) montarForm($('[data-form-slot]', elView), { botao: C.conclusoes.nao.botao, intencao: C.conclusoes.nao.intencao, posicao: 'conclusao_conteudo' });
+  }
+  function renderDireto() {
+    var k = C.conclusoes.direto;
+    elView.innerHTML = '<div class="' + classeView() + ' qz-result" data-conclusao="direto"><h2 tabindex="-1" id="qz-res">' + esc(k.titulo) + '</h2>' + (k.texto ? '<p class="qz-sub">' + esc(k.texto) + '</p>' : '') +
+      '<div data-form-slot></div><div class="qz-alt">' + linkWA('contato_direto', null, cidadeContato()) + '</div></div>';
+    montarForm($('[data-form-slot]', elView), { botao: k.botao, intencao: k.intencao, posicao: S.posicaoDireto || 'contato_direto' });
+  }
+  function renderRodapeQuiz() {
+    var h = '<div class="qz-nav">';
+    if (S.vista !== 'pergunta' || S.etapa > 0) h += '<button type="button" class="link-btn" data-qz="voltar">' + ico('i-back') + 'Voltar</button>';
+    if (S.iniciou || S.vista !== 'pergunta') h += '<button type="button" class="link-btn" data-qz="recomecar">' + ico('i-redo') + 'Recomeçar</button>';
+    h += '</div>';
+    if (S.vista === 'pergunta' && contatoDisponivel()) h += '<button type="button" class="qz-skip" data-qz="direto">Ir direto para o teste' + ico('i-arrow') + '</button>';
+    elFoot.innerHTML = h;
+  }
+  function renderQuiz(foco) {
+    renderTopo();
+    if (S.vista === 'pergunta') renderPergunta(); else if (S.vista === 'conclusao') renderConclusao(); else renderDireto();
+    renderRodapeQuiz(); renderFinal();
+    if (foco) { var t = $('#qz-q', elView) || $('#qz-res', elView); if (t) t.focus({ preventScroll: true }); }
+  }
+  function responder(resp, btn) {
+    if (S.transicao) return;
+    var p = C.perguntas[S.etapa];
+    if (S.respostas[p.id] !== resp) { S.completou = false; S.formNaoAberto = false; }
+    S.respostas[p.id] = resp;
+    if (!S.iniciou) { S.iniciou = true; track('questionnaire_start'); }
+    track('questionnaire_step_complete', { step_number: S.etapa + 1 });
+    $$('.qz-btn', elView).forEach(function (b) { b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
+    var bars = $$('.qz-prog i', elTop); if (bars[S.etapa + 1]) bars[S.etapa + 1].classList.add('on');
+    anunciar('Resposta registrada: ' + (resp === 'sim' ? 'Sim' : 'Não'));
+    S.transicao = true;
+    setTimeout(function () {
+      S.transicao = false;
+      if (S.etapa < C.perguntas.length - 1) {
+        S.etapa++; S.vista = 'pergunta'; renderQuiz(true);
+        anunciar('Pergunta ' + (S.etapa + 1) + ' de ' + C.perguntas.length + ': ' + C.perguntas[S.etapa].texto);
+        track('questionnaire_step_view', { step_number: S.etapa + 1 });
+      } else {
+        S.vista = 'conclusao';
+        if (!S.completou) { S.completou = true; track('questionnaire_complete'); }
+        renderQuiz(true);
+        anunciar((S.respostas.p3 === 'sim' ? C.conclusoes.sim : C.conclusoes.nao).titulo);
+      }
+    }, reduz() ? 220 : 380);
+  }
+  function voltar() {
+    track('questionnaire_back', { step_number: S.vista === 'pergunta' ? S.etapa + 1 : 0 });
+    S.voltando = true;
+    if (S.vista === 'direto') S.vista = S.vistaAnterior || 'pergunta';
+    else if (S.vista === 'conclusao') S.vista = 'pergunta';
+    else if (S.etapa > 0) S.etapa--;
+    renderQuiz(true);
+  }
+  function recomecar() {
+    S.respostas = {}; S.etapa = 0; S.vista = 'pergunta'; S.completou = false; S.formNaoAberto = false; S.voltando = true;
+    track('questionnaire_restart'); renderQuiz(true); track('questionnaire_step_view', { step_number: 1 });
+    anunciar('Questionário reiniciado. Pergunta 1 de ' + C.perguntas.length);
+  }
+  function irDireto(pos) {
+    if (S.vista === 'pergunta' && S.iniciou && !S.completou) track('questionnaire_skip', { step_number: S.etapa + 1, skip_type: 'teste_direto' });
+    track('cta_click', { cta_id: 'quero_testar', cta_position: pos });
+    if (S.vista !== 'direto') S.vistaAnterior = S.vista;
+    S.posicaoDireto = pos === 'questionario' ? 'contato_direto' : pos;
+    S.vista = (S.completou && S.respostas.p3 === 'sim') ? 'conclusao' : 'direto';
+    renderQuiz(false); rolar($('#teste'));
+    var t = $('#qz-res', elView); if (t) t.focus({ preventScroll: true });
+  }
+
+  /* ---------- Formulário compacto ---------- */
+  var seq = 0;
+  function opcoesCidade(sel) {
+    var h = '<option value="">Selecione</option>';
+    CFG.cidades.lista.forEach(function (c) { h += '<option value="' + esc(c.id) + '"' + (sel === c.id ? ' selected' : '') + '>' + esc(c.nome + ' (' + c.uf + ')') + '</option>'; });
+    var o = CFG.cidades.opcaoOrientacao;
+    return h + '<option value="' + esc(o.id) + '"' + (sel === o.id ? ' selected' : '') + '>' + esc(o.nome) + '</option>';
+  }
+  function htmlSucesso() {
+    var t = rev() || demo() ? 'Simulação concluída.' : C.sucesso.titulo;
+    var p = rev() || demo() ? 'Prévia: nada foi enviado.' : (S.envio.intencao === 'teste_gratuito' ? 'Nossa equipe entrará em contato para orientar você sobre o teste e verificar a disponibilidade.' : C.sucesso.texto);
+    return '<div class="form-success" role="status"><span class="ok" aria-hidden="true"><svg><use href="#i-ok"/></svg></span><div><h3 tabindex="-1">' + esc(t) + '</h3><p>' + esc(p) + '</p></div></div>';
+  }
+  function montarForm(slot, o) {
+    if (!slot) return;
+    if (S.envio.sucesso) { slot.innerHTML = htmlSucesso(); return; }
+    if (!envioDisponivel()) { slot.innerHTML = ''; return; }
+    var id = 'f' + (++seq), priv = CFG.links.politicaPrivacidade;
+    var politica = priv ? '<a href="' + esc(priv) + '" target="_blank" rel="noopener">Política de Privacidade da Opimed</a>' : (rev() ? '<span class="pend">[[LINK_POLITICA]]</span>' : 'Política de Privacidade da Opimed');
+    var aviso = esc(CFG.formulario.avisoPrivacidade).replace('{politica}', politica);
+    var h = '<form class="lead-form" novalidate data-form data-posicao="' + esc(o.posicao) + '">';
+    h += '<div class="field" data-field="nome"><label for="' + id + '-n">Nome</label><input id="' + id + '-n" name="nome" type="text" autocomplete="name" maxlength="80" aria-describedby="' + id + '-ne" required><span class="field-error" id="' + id + '-ne" hidden></span></div>';
+    h += '<div class="f-row"><div class="field" data-field="whatsapp"><label for="' + id + '-w">WhatsApp</label><input id="' + id + '-w" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="(00) 00000-0000" maxlength="16" aria-describedby="' + id + '-wh ' + id + '-we" required><span class="field-hint" id="' + id + '-wh">Informe seu número com DDD.</span><span class="field-error" id="' + id + '-we" hidden></span></div>';
+    h += '<div class="field" data-field="cidade"><label for="' + id + '-c">Cidade</label><select id="' + id + '-c" name="cidade" aria-describedby="' + id + '-ce" required>' + opcoesCidade(S.cidadeSelecionada) + '</select><span class="field-error" id="' + id + '-ce" hidden></span></div></div>';
+    h += '<div class="hp-field" aria-hidden="true"><label for="' + id + '-s">Não preencha</label><input id="' + id + '-s" name="website_url" type="text" tabindex="-1" autocomplete="off"></div>';
+    h += '<div class="form-status" data-status hidden role="alert"></div>';
+    h += '<button class="btn btn-gold btn-block" type="submit" data-submit>' + esc(o.botao) + '</button>';
+    h += '<div class="legal"><p>' + aviso + (rev() && !CFG.formulario.avisoPrivacidadeValidado ? ' <span class="rev-badge">Redação a validar</span>' : '') + '</p>';
+    if (CFG.formulario.optinPromocional.exibir) h += '<label class="check"><input type="checkbox" name="optin"> <span>' + esc(CFG.formulario.optinPromocional.texto) + '</span></label>';
+    h += '</div>';
+    if (o.intencao === 'teste_gratuito') h += '<p class="form-hint">Nossa equipe entrará em contato para orientar você sobre o teste e verificar a disponibilidade.</p>';
+    if (rev()) h += '<span class="rev-badge" style="justify-self:start">Revisão: envio simulado</span>';
+    slot.innerHTML = h + '</form>';
+    var f = $('form', slot), tel = f.elements.whatsapp;
+    tel.addEventListener('input', function () { tel.value = mascara(tel.value); });
+    f.elements.cidade.addEventListener('change', function () { S.cidadeSelecionada = f.elements.cidade.value || null; atualizarWALinks(); });
+    f.addEventListener('focusin', function () { if (S.formIniciado[o.posicao]) return; S.formIniciado[o.posicao] = true; track('form_start', { form_position: o.posicao, lead_intent: o.intencao }); });
+    f.addEventListener('submit', function (ev) { ev.preventDefault(); enviar(f, o); });
+  }
+  function atualizarWALinks() { var cid = cidadeContato(); $$('a[data-whatsapp]').forEach(function (a) { if (numeroWA(cid)) a.href = urlWA(cid); }); }
+  function mascara(v) {
+    var d = v.replace(/\D/g, '').slice(0, 11);
+    if (d.length <= 2) return d.length ? '(' + d : '';
+    if (d.length <= 6) return '(' + d.slice(0, 2) + ') ' + d.slice(2);
+    if (d.length <= 10) return '(' + d.slice(0, 2) + ') ' + d.slice(2, 6) + '-' + d.slice(6);
+    return '(' + d.slice(0, 2) + ') ' + d.slice(2, 7) + '-' + d.slice(7);
+  }
+  function validar(f) {
+    var e = {}, nome = f.elements.nome.value.trim().replace(/\s+/g, ' '), tel = f.elements.whatsapp.value.replace(/\D/g, ''), cid = f.elements.cidade.value, ddd = parseInt(tel.slice(0, 2), 10);
+    if (nome.length < 2 || !/[A-Za-zÀ-ÿ]/.test(nome)) e.nome = 'Informe seu nome.';
+    if (!tel) e.whatsapp = 'Informe seu WhatsApp com DDD.';
+    else if (tel.length < 10 || ddd < 11 || ddd > 99 || (tel.length === 11 && tel.charAt(2) !== '9')) e.whatsapp = 'Confira o número com DDD.';
+    if (!cid) e.cidade = 'Selecione a cidade.';
+    ['nome', 'whatsapp', 'cidade'].forEach(function (k) {
+      var fd = $('[data-field="' + k + '"]', f), er = $('.field-error', fd), inp = f.elements[k];
+      if (e[k]) { fd.setAttribute('data-invalid', 'true'); inp.setAttribute('aria-invalid', 'true'); er.hidden = false; er.innerHTML = ico('i-alert') + '<span>' + esc(e[k]) + '</span>'; $('svg', er).setAttribute('width', 16); $('svg', er).setAttribute('height', 16); }
+      else { fd.removeAttribute('data-invalid'); inp.removeAttribute('aria-invalid'); er.hidden = true; er.textContent = ''; }
+    });
+    return { ok: !Object.keys(e).length, d: { nome: nome, whatsapp: tel, cidade: cid } };
+  }
+  function status(f, tipo, msg) { var s = $('[data-status]', f); if (!msg) { s.hidden = true; s.textContent = ''; return; } s.hidden = false; s.setAttribute('data-tipo', tipo); s.innerHTML = msg; }
+  function botao(f, carregando, rot) {
+    var b = $('[data-submit]', f);
+    if (carregando) { b.setAttribute('data-rot', b.textContent); b.disabled = true; b.setAttribute('aria-busy', 'true'); b.innerHTML = '<span class="spinner" aria-hidden="true"></span> Enviando...'; }
+    else { b.disabled = false; b.removeAttribute('aria-busy'); b.textContent = rot || b.getAttribute('data-rot'); }
+  }
+  function enviar(f, o) {
+    if (S.envio.emAndamento || S.envio.sucesso) return;
+    if (f.elements.website_url && f.elements.website_url.value) return;
+    var v = validar(f);
+    track('form_submit_attempt', { form_position: o.posicao, lead_intent: o.intencao });
+    if (!v.ok) { track('form_submit_error', { form_position: o.posicao, error_type: 'validacao' }); var p1 = $('[aria-invalid="true"]', f); if (p1) p1.focus(); return; }
+    if (!S.envio.chave) S.envio.chave = uid();
+    var c = cidadePorId(v.d.cidade), oo = CFG.cidades.opcaoOrientacao;
+    var payload = {
+      nome: v.d.nome, whatsapp: v.d.whatsapp,
+      cidade: { id: v.d.cidade, nome: c ? c.nome + ' (' + c.uf + ')' : oo.nome, roteamento: c ? c.roteamento : oo.roteamento },
+      intencao: o.intencao,
+      optin_promocional: !!(f.elements.optin && f.elements.optin.checked),
+      origem: { pagina: location.origin + location.pathname, versao_pagina: CFG.versaoPagina, ponto_conversao: o.posicao, cidade_campanha: S.cidadeURL || (S.cidadeURLStatus === 'invalida' ? 'invalida' : null) },
+      atribuicao: Object.assign({}, S.atribuicao),
+      chave_idempotencia: S.envio.chave,
+      enviado_em: new Date().toISOString()
+    };
+    var slot = f.parentNode;
+    S.envio.emAndamento = true; status(f, null, null); botao(f, true);
+    enviarLead(payload).then(function (r) {
+      S.envio.emAndamento = false; S.envio.sucesso = true; S.envio.intencao = o.intencao;
+      if (r && r.simulado) track('form_submit_simulated', { form_position: o.posicao, lead_intent: o.intencao });
+      else track('form_submit_success', { form_position: o.posicao, lead_intent: o.intencao });
+      $$('[data-form]').forEach(function (x) { x.outerHTML = htmlSucesso(); });
+      var hh = (slot && $('.form-success h3', slot)) || $('.form-success h3'); if (hh) hh.focus();
+      $$('[data-abrir-form-nao]').forEach(function (b) { b.remove(); });
+      barra(); renderFinal();
+    }).catch(function (err) {
+      S.envio.emAndamento = false;
+      var tipo = (err && err.tipo) || 'rede';
+      track('form_submit_error', { form_position: o.posicao, error_type: tipo });
+      botao(f, false, 'Tentar novamente');
+      var wa = numeroWA(v.d.cidade) ? ' Ou <a href="' + esc(urlWA(v.d.cidade)) + '" target="_blank" rel="noopener" data-whatsapp data-posicao="erro_formulario">fale pelo WhatsApp</a>.' : '';
+      status(f, 'erro', (tipo === 'timeout' ? 'O envio demorou. Tente novamente.' : tipo === 'sem_confirmacao' ? 'Não confirmamos o envio. Tente novamente.' : 'Não conseguimos enviar. Tente novamente.') + wa);
+    });
+  }
+  function enviarLead(payload) {
+    if (rev() || demo()) return new Promise(function (ok, falha) { setTimeout(function () { if (S.simularFalha) { S.simularFalha = false; window.__opimedFalha = false; painel(); falha({ tipo: 'rede' }); } else ok({ ok: true, simulado: true }); }, 800); });
+    var campo = CFG.integracoes.envio.campoSucesso || 'ok';
+    function confirmar(r) { if (!r || r[campo] !== true) throw { tipo: 'sem_confirmacao' }; return r; }
+    if (typeof window.OPIMED_LP_ENVIAR === 'function') return Promise.resolve().then(function () { return window.OPIMED_LP_ENVIAR(payload); }).then(confirmar, function () { throw { tipo: 'integracao' }; });
+    var e = CFG.integracoes.envio;
+    if (!e.endpoint) return Promise.reject({ tipo: 'nao_configurado' });
+    var ctrl = ('AbortController' in window) ? new AbortController() : null, t = setTimeout(function () { if (ctrl) ctrl.abort(); }, e.timeoutMs || 15000);
+    return fetch(e.endpoint, { method: 'POST', headers: Object.assign({ 'Content-Type': 'application/json', 'Idempotency-Key': payload.chave_idempotencia }, e.headersExtras || {}), body: JSON.stringify(payload), signal: ctrl ? ctrl.signal : undefined, credentials: 'omit' })
+      .then(function (res) { clearTimeout(t); if (!res.ok) throw { tipo: 'http_' + res.status }; return res.json().catch(function () { throw { tipo: 'sem_confirmacao' }; }); },
+            function (er) { clearTimeout(t); throw { tipo: (er && er.name === 'AbortError') ? 'timeout' : 'rede' }; })
+      .then(confirmar);
+  }
+
+  /* ---------- Unidades ---------- */
+  function renderUnidades() { var sel = $('[data-select-cidade="unidades"]'); if (!sel) return; sel.innerHTML = opcoesCidade(S.cidadeSelecionada).replace('>Selecione<', '>Selecione sua cidade<'); renderUnidade(); }
+  function renderUnidade() {
+    var box = $('[data-units-result]'), cid = S.cidadeSelecionada;
+    if (!cid) { box.hidden = true; box.innerHTML = ''; return; }
+    var c = cidadePorId(cid), h = '<p>' + (c ? 'Opimed em <strong>' + esc(c.nome) + '</strong>.' : 'Nossa equipe orienta você sobre a unidade mais próxima.') + '</p><div class="units-actions">';
+    if (envioDisponivel() && !S.envio.sucesso) h += '<a class="btn btn-gold" href="#teste" data-acao="teste" data-posicao="secao_unidades">Quero testar gratuitamente</a>';
+    h += linkWA('secao_unidades', 'WhatsApp', c ? c.id : null);
+    if (c && c.lpRegional) h += '<a href="' + esc(decorar(c.lpRegional)) + '" data-regional data-posicao="secao_unidades">Conhecer a unidade</a>';
+    else if (c && rev()) h += '<span class="rev-badge">LP regional não configurada</span>';
+    box.innerHTML = h + '</div>'; box.hidden = false;
+  }
+
+  /* ---------- Conversão final: formulário já aberto ---------- */
+  function renderFinal() {
+    var el = $('[data-final]'); if (!el) return;
+    if (!$('[data-final-card]', el)) el.innerHTML = '<div class="final-card" data-final-card><h3>' + esc(C.conclusoes.final.titulo) + '</h3><div data-form-slot-final></div></div><div class="cta-row" style="margin-top:18px" data-final-wa></div>';
+    var slot = $('[data-form-slot-final]', el), card = $('[data-final-card]', el);
+    card.hidden = !envioDisponivel() && !S.envio.sucesso;
+    if (S.envio.sucesso && !$('.form-success', slot)) slot.innerHTML = htmlSucesso();
+    else if (!S.envio.sucesso && !$('form', slot) && envioDisponivel()) montarForm(slot, { botao: C.conclusoes.final.botao, intencao: C.conclusoes.final.intencao, posicao: 'final' });
+    $('[data-final-wa]', el).innerHTML = S.envio.sucesso ? '' : linkWA('final', null, cidadeContato());
+  }
+
+  /* ---------- Números e rodapé ---------- */
+  function renderNumeros() {
+    var el = $('[data-stats]'); if (!el) return; var h = '';
+    CFG.numeros.forEach(function (n) {
+      if (n.fixo) { h += '<div class="stat"><b>' + esc(n.fixo) + '</b><span>' + esc(n.legenda) + '</span></div>'; return; }
+      var p = pend(n.chave);
+      if (p.validado && p.valor) h += '<div class="stat"><b>' + esc(p.valor) + '</b><span>' + esc(n.legenda) + '</span></div>';
+      else if (rev()) h += '<div class="stat"><b style="font-size:1.5rem">' + marcador(n.chave) + '</b><span>' + esc(n.legenda) + '</span></div>';
+    });
+    el.innerHTML = h; el.hidden = !h;
+  }
+  function renderRodapeSite() {
+    var I = CFG.institucional, h = '';
+    [['telefone', 'Telefone'], ['email', 'E-mail']].forEach(function (f) { if (I[f[0]]) h += '<li>' + f[1] + ': ' + esc(I[f[0]]) + '</li>'; else if (rev()) h += '<li>' + f[1] + ': <span class="pend">[[' + f[0].toUpperCase() + ']]</span></li>'; });
+    if (CFG.contatos.whatsappCentral) h += '<li><a href="' + esc(urlWA(null)) + '" target="_blank" rel="noopener" data-whatsapp data-posicao="rodape">WhatsApp</a></li>';
+    else if (rev()) h += '<li>WhatsApp: <span class="pend">[[WHATSAPP_CENTRAL]]</span></li>';
+    $('[data-footer-contatos]').innerHTML = h || '<li>Canais oficiais de atendimento da Opimed.</li>';
+    h = '';
+    [['politicaPrivacidade', 'Política de Privacidade'], ['condicoesTeste', 'Condições do teste gratuito'], ['blog', 'Blog'], ['siteInstitucional', 'Site institucional']].forEach(function (k) {
+      if (CFG.links[k[0]]) h += '<li><a href="' + esc(CFG.links[k[0]]) + '" target="_blank" rel="noopener">' + k[1] + '</a></li>'; else if (rev()) h += '<li>' + k[1] + ': <span class="pend">[[URL]]</span></li>';
+    });
+    var l = $('[data-footer-links]'); l.innerHTML = h; l.parentNode.hidden = !h;
+    var linha = [];
+    [['razaoSocial', 'RAZAO_SOCIAL'], ['cnpj', 'CNPJ'], ['endereco', 'ENDERECO'], ['responsavelTecnico', 'RESPONSAVEL_TECNICO']].forEach(function (k) { if (I[k[0]]) linha.push(esc(I[k[0]])); else if (rev()) linha.push('<span class="pend">[[' + k[1] + ']]</span>'); });
+    $('[data-footer-legal]').innerHTML = '<p>As perguntas desta página não constituem avaliação clínica e não substituem a avaliação de um profissional de saúde auditiva. Imagens ilustrativas; recursos variam conforme modelo e fabricante.</p>' + (linha.length ? '<p>' + linha.join(' | ') + '</p>' : '') + '<p>&copy; ' + new Date().getFullYear() + ' Opimed.</p>';
+  }
+
+  /* ---------- Barra móvel, animações e semana do teste ---------- */
+  var barraVis = false;
+  function barra() {
+    var b = $('[data-mobile-bar]'); if (!b) return;
+    var m = barraVis && !S.envio.sucesso && contatoDisponivel();
+    b.classList.toggle('is-visible', m); b.setAttribute('aria-hidden', m ? 'false' : 'true');
+    $$('a', b).forEach(function (a) { a.tabIndex = m ? 0 : -1; });
+  }
+  function observar() {
+    if (!('IntersectionObserver' in window)) { $$('[data-week] li').forEach(function (li) { li.classList.add('on'); }); return; }
+    var vis = { teste: true, comecar: false };
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { vis[e.target.id] = e.isIntersecting; }); barraVis = !vis.teste && !vis.comecar; barra(); }, { threshold: 0.05 });
+    io.observe($('#teste')); io.observe($('#comecar'));
+    var mov = !reduz();
+    if (mov) doc.documentElement.classList.add('rv');
+    var ro = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); ro.unobserve(e.target); } }); }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    $$('[data-reveal]').forEach(function (el, i) { if (mov) { el.style.transitionDelay = ((i % 3) * 70) + 'ms'; ro.observe(el); } else el.classList.add('in'); });
+    var week = $('[data-week]');
+    if (week) {
+      if (!mov) $$('li', week).forEach(function (li) { li.classList.add('on'); });
+      else new IntersectionObserver(function (es, ob) { es.forEach(function (e) { if (!e.isIntersecting) return; ob.disconnect(); $$('li', week).forEach(function (li, i) { setTimeout(function () { li.classList.add('on'); }, 160 * i); }); }); }, { threshold: 0.4 }).observe(week);
+    }
+  }
+
+  /* ---------- Cliques ---------- */
+  function ligar() {
+    doc.addEventListener('click', function (ev) {
+      var t = ev.target.closest('button, a'); if (!t) return;
+      if (t.classList.contains('qz-btn') && t.hasAttribute('data-resp')) { responder(t.getAttribute('data-resp'), t); return; }
+      var q = t.getAttribute('data-qz');
+      if (q === 'voltar') { voltar(); return; }
+      if (q === 'recomecar') { recomecar(); return; }
+      if (q === 'direto') { irDireto('questionario'); return; }
+      if (t.getAttribute('data-acao') === 'teste') { ev.preventDefault(); irDireto(t.getAttribute('data-posicao')); return; }
+      if (t.hasAttribute('data-abrir-form-nao')) { track('cta_click', { cta_id: 'deixar_contato', cta_position: 'conclusao_conteudo' }); S.formNaoAberto = true; renderQuiz(false); var n0 = $('[data-form] input[name="nome"]', elView); if (n0) n0.focus(); return; }
+      if (t.hasAttribute('data-blog')) { track('cta_click', { cta_id: 'blog', cta_position: t.getAttribute('data-posicao') }); return; }
+      if (t.hasAttribute('data-ancora')) { ev.preventDefault(); track('cta_click', { cta_id: 'conhecer_tecnologias', cta_position: t.getAttribute('data-posicao') }); var a = $(t.getAttribute('href')); rolar(a); if (a) { a.setAttribute('tabindex', '-1'); a.focus({ preventScroll: true }); } return; }
+      if (t.hasAttribute('data-destino') || t.hasAttribute('data-regional')) { track('complementary_page_click', { destination: t.getAttribute('data-destino') || 'lpRegional', cta_position: t.getAttribute('data-posicao') }); return; }
+      if (t.hasAttribute('data-whatsapp')) {
+        if (t.getAttribute('href') === '#') { ev.preventDefault(); toast(demo() ? 'Prévia de apresentação: o WhatsApp é ativado na publicação.' : 'Modo de revisão: número de WhatsApp ainda não configurado.'); return; }
+        track('whatsapp_click', { cta_position: t.getAttribute('data-posicao') }); return;
+      }
+    });
+    var su = $('[data-select-cidade="unidades"]');
+    if (su) su.addEventListener('change', function () {
+      S.cidadeSelecionada = su.value || null; renderUnidade();
+      $$('[data-form] select[name="cidade"]').forEach(function (s) { if (!s.value) s.value = S.cidadeSelecionada || ''; });
+      aplicarEstaticos(); atualizarWALinks();
+      if (su.value) track('cta_click', { cta_id: 'selecionar_cidade', cta_position: 'secao_unidades' });
+    });
+  }
+  var tt;
+  function toast(m) { var t = $('.toast'); if (!t) { t = doc.createElement('div'); t.className = 'toast'; t.setAttribute('role', 'status'); doc.body.appendChild(t); } t.textContent = m; t.hidden = false; clearTimeout(tt); tt = setTimeout(function () { t.hidden = true; }, 3200); }
+
+  function gtm() {
+    var g = CFG.integracoes.gtm;
+    if (rev() || demo() || !g.containerId || !/^GTM-[A-Z0-9]+$/.test(g.containerId)) return;
+    if (g.consentModeDefaultNegado) window[dl].push(['consent', 'default', { ad_storage: 'denied', analytics_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', wait_for_update: 500 }]);
+    window[dl].push({ 'gtm.start': Date.now(), event: 'gtm.js' });
+    var s = doc.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtm.js?id=' + encodeURIComponent(g.containerId) + (dl !== 'dataLayer' ? '&l=' + encodeURIComponent(dl) : '');
+    doc.head.appendChild(s);
+  }
+  function renderTudo() {
+    doc.documentElement.setAttribute('data-modo', S.modo);
+    $('#review-banner').hidden = !rev();
+    var rc = $('#review-count');
+    if (rc) rc.textContent = rev() ? Object.keys(CFG.pendencias).filter(function (k) { return !CFG.pendencias[k].validado; }).length + ' itens aguardando validação.' : '';
+    aplicarChamada(); aplicarSlots(); aplicarImagens(); aplicarEstaticos();
+    renderNumeros(); renderUnidades(); renderRodapeSite(); renderQuiz(false); barra(); painel();
+  }
+  function painel() { if (typeof window.__opimedPainel === 'function') window.__opimedPainel(); }
+  function iniciar() {
+    S.modo = resolverModo();
+    elQ = $('[data-quiz]'); elView = $('[data-qz-view]', elQ); elTop = $('[data-qz-top]', elQ); elFoot = $('[data-qz-foot]', elQ); elLive = $('#qz-live');
+    resolverCidadeURL(); capturarAtribuicao(); gtm(); ligar(); renderTudo(); observar();
+    track('lp_view', { campaign_city: S.cidadeURL || (S.cidadeURLStatus === 'invalida' ? 'invalida' : 'nenhuma') });
+    track('questionnaire_step_view', { step_number: 1 });
+    if (!rev()) {
+      if (!envioDisponivel()) console.warn('[OpimedLP publicação] Formulário oculto: configure integracoes.envio.endpoint (ou OPIMED_LP_ENVIAR) e links.politicaPrivacidade.');
+      if (!CFG.contatos.whatsappCentral) console.warn('[OpimedLP publicação] WhatsApp central não configurado.');
+      if (!CFG.links.blog) console.warn('[OpimedLP publicação] URL do blog não configurada.');
+    }
+  }
+  window.OpimedLP = {
+    estado: function () { return JSON.parse(JSON.stringify({ modo: S.modo, etapa: S.etapa, respostas: S.respostas, vista: S.vista, cidadeURL: S.cidadeURL, cidadeURLStatus: S.cidadeURLStatus, cidadeSelecionada: S.cidadeSelecionada, chamada: textoChamada(), envio: S.envio })); },
+    eventos: function () { return logEv.slice(); },
+    definirModo: function (m) { S.modo = m === 'revisao' ? 'revisao' : 'publicacao'; S.envio = { emAndamento: false, sucesso: false, chave: null }; S.formIniciado = {}; S.formNaoAberto = false; var f = $('[data-final]'); if (f) f.innerHTML = ''; renderTudo(); },
+    simularCidadeURL: function (valor) { var u = new URL(location.href); if (valor) u.searchParams.set(CFG.cidades.parametroURL, valor); else u.searchParams.delete(CFG.cidades.parametroURL); history.replaceState(null, '', u.toString()); S.cidadeSelecionada = null; resolverCidadeURL(); renderTudo(); },
+    responderTudo: function (r1, r2, r3) { S.respostas = { p1: r1, p2: r2, p3: r3 }; S.etapa = 2; S.iniciou = true; S.vista = 'conclusao'; S.formNaoAberto = false; if (!S.completou) { S.completou = true; track('questionnaire_complete'); } renderQuiz(false); rolar($('#teste')); },
+    simularFalhaNoProximoEnvio: function (v) { S.simularFalha = v !== false; painel(); }
+  };
+  if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', iniciar); else iniciar();
+  window.addEventListener('pageshow', function (e) { if (e.persisted) barra(); });
+})();
+</script>
+
+
+</body>
+</html>
