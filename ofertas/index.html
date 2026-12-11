@@ -1173,7 +1173,7 @@ section[id], [id="condicoes-comerciais"] { scroll-margin-top: 0; }
    - foto institucional ocupando a lateral da seção.
    ========================================================= */
 :root {
-  --tab-w: clamp(112px, 11.32vw, 218px);
+  --tab-w: clamp(150px, 26vw, 560px);   /* maior, como no Figma (533 px a 1920) */
   --tab-h: calc(var(--tab-w) * 30 / 217.28);
   --tab-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 217.28 30' preserveAspectRatio='none'%3E%3Cpath d='M217.28 0H105.06C89.44 0 74.05 3.77 60.19 11L44.87 19C31.01 26.23 15.62 30 0 30H217.28Z'/%3E%3C/svg%3E");
 }
@@ -1199,6 +1199,7 @@ section[id], [id="condicoes-comerciais"] { scroll-margin-top: 0; }
 .section--cream::before { right: 0; top: calc(1px - var(--tab-h)); }
 .section--cream::after { left: 0; bottom: calc(1px - var(--tab-h)); transform: rotate(180deg); }
 #duvidas::before { display: none; }
+#inicio { z-index: 0; }  /* o topo vira camada própria: a aba do simulador passa por cima da foto */
 #duvidas { z-index: 2; }
 
 /* ---------- 01. TOPO ---------- */
@@ -1206,7 +1207,8 @@ section[id], [id="condicoes-comerciais"] { scroll-margin-top: 0; }
 .hero3 > .ondas { z-index: 1; opacity: .16; color: var(--c-gold-soft); }
 .hero3__grid { z-index: 2; }
 .hero3 .hero__title { color: var(--c-white); }
-.hero3 .hero__title { font-size: clamp(2.25rem, 4.7vw, 4rem); max-width: 14ch; }
+.hero3 .hero__title { font-size: clamp(2.125rem, 2.6vw, 3.1rem); max-width: 13.6em; }
+.hero3__sub { font-size: clamp(1.0625rem, 1.1vw, 1.3125rem); max-width: 26em; }
 .hero3__sub { color: var(--c-on-dark); }
 .hero3__sub strong { color: var(--c-gold-soft); }
 .hero3 .pill { background: rgba(217, 190, 140, .14); color: var(--c-gold-soft); }
@@ -1215,11 +1217,11 @@ section[id], [id="condicoes-comerciais"] { scroll-margin-top: 0; }
 .hero3 .precos { display: grid; grid-template-columns: repeat(2, auto); justify-content: start; gap: .75rem; background: none; border: 0; border-radius: 0; margin-top: 2rem; }
 .hero3 .preco {
   display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: .9rem;
-  padding: .85rem 1.1rem .85rem .85rem; border-radius: 18px;
-  background: rgba(255, 255, 255, .06); border: 1px solid rgba(217, 190, 140, .28);
+  padding: .9rem 1.2rem .9rem .9rem; border-radius: 14px;
+  background: rgba(0, 0, 0, .43); border: 0;
   -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
 }
-.hero3 .preco + .preco { border-left: 1px solid rgba(217, 190, 140, .28); }
+.hero3 .preco + .preco { border-left: 0; }
 .preco__img { display: grid; place-items: center; width: 4.25rem; height: 4.25rem; border-radius: 50%; background: var(--c-cream); overflow: hidden; }
 .preco__img img { height: 3.4rem; width: auto; }
 .preco__img--par img { height: 3.1rem; }
@@ -1241,13 +1243,21 @@ section[id], [id="condicoes-comerciais"] { scroll-margin-top: 0; }
 .hero3 .banco-chip { min-height: 3rem; padding: .5rem 1.1rem; background: var(--c-white); border: 0; border-radius: 12px; transition: transform .2s ease; }
 .hero3 .banco-chip img { height: 1.35rem; }
 .hero3 .banco-chip img[src*="caixa"] { height: 1.5rem; }
+.hero3 .banco-chip:has(img[src*="banco-do-brasil"]) { background: #FDE100; }
 @media (hover: hover) { .hero3 .banco-chip:hover { transform: translateY(-2px); } }
-.hero3 .hero3__legal { color: var(--c-on-dark-muted); max-width: 58ch; }
+/* Texto jurídico do topo recolhido em "ver mais" (pedido do João Pedro, 11/12) */
+.hero3__mais { margin-top: 1.25rem; max-width: 58ch; }
+.hero3__mais summary { display: inline-flex; align-items: center; gap: .4rem; cursor: pointer; list-style: none; font-size: .875rem; font-weight: 500; color: var(--c-on-dark-muted); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(201, 193, 181, .45); }
+.hero3__mais summary::-webkit-details-marker { display: none; }
+.hero3__mais summary::after { content: ""; width: .45rem; height: .45rem; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: translateY(-2px) rotate(45deg); transition: transform .2s ease; }
+.hero3__mais[open] summary::after { transform: translateY(1px) rotate(-135deg); }
+.hero3__mais summary:hover { color: var(--c-white); }
+.hero3 .hero3__legal { margin-top: .6rem; color: var(--c-on-dark-muted); font-size: .8125rem; }
 .hero3 .hero3__legal a { color: var(--c-white); }
 
 /* Foto ocupando a metade direita da seção, de ponta a ponta */
 .hero3__visual .slot { border-radius: 0; background: var(--c-ink-2); }
-.hero3__visual .slot img { transform: none; object-fit: cover; object-position: 50% 30%; }
+.hero3__visual .slot img { transform: none; object-fit: cover; object-position: 68% 40%; }
 .hero3__visual::after { content: ""; position: absolute; inset: 0; pointer-events: none; }
 @media (min-width: 1000px) {
   .hero3 { min-height: min(52rem, calc(100svh - 4rem)); display: flex; align-items: center; }
@@ -1258,10 +1268,15 @@ section[id], [id="condicoes-comerciais"] { scroll-margin-top: 0; }
   .hero3__grid .hero3__visual { position: absolute; }
   .hero3__visual .slot { position: absolute; inset: 0; aspect-ratio: auto; height: 100%; }
   .hero3__visual::after { background: linear-gradient(90deg, var(--c-ink) 0%, rgba(22, 21, 19, .55) 22%, rgba(22, 21, 19, 0) 48%), linear-gradient(0deg, rgba(22, 21, 19, .45) 0%, rgba(22, 21, 19, 0) 30%); }
-  .badge-7 { left: auto; right: clamp(1.5rem, 4vw, 4rem); bottom: auto; top: min(34rem, 62%); z-index: 2; }
+  .badge-7 { left: auto; right: 3.4vw; bottom: auto; top: 65%; z-index: 2; }
 }
-@media (min-width: 1000px) and (max-width: 1239px) { .hero3__visual { width: 44vw; } .hero3 .hero__title { max-width: 12ch; } }
-.badge-7 { box-shadow: 0 18px 40px -12px rgba(0, 0, 0, .55); }
+@media (min-width: 1000px) and (max-width: 1239px) { .hero3__visual { width: 44vw; } .hero3 .hero__title { font-size: 2.125rem; max-width: 11.5em; } }
+.badge-7 {
+  background: rgba(255, 255, 255, .43); color: var(--c-ink); border-radius: 14px; padding: .9rem 1.2rem .9rem .9rem;
+  -webkit-backdrop-filter: blur(14px) saturate(140%); backdrop-filter: blur(14px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, .35); box-shadow: none;
+}
+.badge-7 strong { color: var(--c-ink); }
 
 @media (max-width: 999px) {
   .hero3 { padding-top: 0; }
@@ -1341,7 +1356,7 @@ section[id], [id="condicoes-comerciais"] { scroll-margin-top: 0; }
 .teste3__momentos li { border-radius: 18px; }
 
 /* ---------- 08. ATENDIMENTO: foto ocupando a lateral da seção ---------- */
-.atendimento__foto .slot img { transform: none; object-position: 50% 30%; }
+.atendimento__foto .slot img { transform: none; object-position: 45% 35%; }
 @media (min-width: 960px) {
   #atendimento { padding-block: clamp(6rem, 10vw, 9rem); }
   #atendimento .atendimento__grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
@@ -1461,7 +1476,8 @@ section[id], [id="condicoes-comerciais"] { scroll-margin-top: 0; }
             <span class="bancos-strip__label">Crédito oferecido por</span>
             <span id="bancos-chips" style="display:contents"></span>
           </div>
-          <p class="hero3__legal" data-block="hero-cenarios"><span data-cfg="avisoHero"></span> <span data-opt-field="TEXTO_COMPLEMENTO_HERO"></span> <a href="#simulador">Veja detalhes no simulador</a>.</p>
+          <details class="hero3__mais" data-block="hero-cenarios"><summary>*Ver condições da simulação</summary>
+          <p class="hero3__legal" data-block="hero-cenarios"><span data-cfg="avisoHero"></span> <span data-opt-field="TEXTO_COMPLEMENTO_HERO"></span> <a href="#simulador">Veja detalhes no simulador</a>.</p></details>
         </div>
 
         <div class="hero3__visual" data-anim>
@@ -1999,9 +2015,9 @@ section[id], [id="condicoes-comerciais"] { scroll-margin-top: 0; }
       imagens: {
         "logo": { src: "./ativos/opimed-logo.png", alt: "Opimed" },
         "logo-negativo": { src: "./ativos/opimed-logo.png", alt: "Opimed", inverter: true },
-        "hero-pessoa": { src: "./ativos/foto-abertura-cheia.webp", alt: "Mulher sorrindo em casa", prioridade: true },
+        "hero-pessoa": { src: "./ativos/foto-abertura-hd.webp", alt: "Mulher sorrindo em casa", prioridade: true },
         "tecnologia-produto": { src: "./ativos/signia-produto.webp", alt: "Par de aparelhos auditivos recarregáveis" },
-        "atendimento-equipe": { src: "./ativos/foto-institucional-cheia.webp", alt: "Casal sorrindo abraçado" }
+        "atendimento-equipe": { src: "./ativos/foto-institucional-hd.webp", alt: "Casal sorrindo abraçado" }
       },
 
       /* ---------------------------------------------------------------
