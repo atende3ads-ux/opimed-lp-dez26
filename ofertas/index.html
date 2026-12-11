@@ -1159,6 +1159,199 @@ section[id], [id="condicoes-comerciais"] { scroll-margin-top: 0; }
 /* Sobretítulos sem o traço (pedido do usuário, 10/12) */
 .eyebrow::before{content:none!important;display:none!important}
 </style>
+<style id="visual-3ads">
+/* =========================================================
+   VISUAL 3ADS (11/12/2026)
+   Proposta de layout própria da 3ADS sobre a copy aprovada.
+   Textos, simulador (fórmula e valores) e OPIMED_LP_CONFIG mantidos;
+   mudam só a apresentação e as imagens:
+   - topo escuro com a foto ocupando a metade direita da seção, de ponta a ponta;
+   - parcelas com a foto real dos aparelhos (1 e 2) em vez do pictograma;
+   - logotipos do Banco do Brasil e da Caixa no topo e nos cartões;
+   - divisores em aba entre as seções (mesma linguagem da LP Regional V2);
+   - títulos em Figtree regular;
+   - foto institucional ocupando a lateral da seção.
+   ========================================================= */
+:root {
+  --tab-w: clamp(112px, 11.32vw, 218px);
+  --tab-h: calc(var(--tab-w) * 30 / 217.28);
+  --tab-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 217.28 30' preserveAspectRatio='none'%3E%3Cpath d='M217.28 0H105.06C89.44 0 74.05 3.77 60.19 11L44.87 19C31.01 26.23 15.62 30 0 30H217.28Z'/%3E%3C/svg%3E");
+}
+
+/* ---------- Títulos em regular ---------- */
+.h2, .hero3 .hero__title, .contato3 .h2 { font-weight: 400; }
+.h2 { letter-spacing: -.03em; line-height: 1.08; }
+.hero3 .hero__title { letter-spacing: -.035em; line-height: 1.04; }
+.contato3 .h2 { letter-spacing: -.04em; line-height: 1.02; }
+.form-panel__title { font-weight: 600; }
+.stat3 dd, .atendimento__desde strong { font-weight: 600; }
+
+/* ---------- Divisores em aba ---------- */
+.section--cream { z-index: 1; }
+.section--cream::before, .section--cream::after {
+  content: ""; position: absolute; width: var(--tab-w); height: var(--tab-h); background: inherit;
+  -webkit-mask: var(--tab-mask) center / 100% 100% no-repeat; mask: var(--tab-mask) center / 100% 100% no-repeat;
+  pointer-events: none;
+}
+.section--cream::before { right: 0; top: calc(1px - var(--tab-h)); }
+.section--cream::after { left: 0; bottom: calc(1px - var(--tab-h)); transform: rotate(180deg); }
+#duvidas::before { display: none; }
+#duvidas { z-index: 2; }
+
+/* ---------- 01. TOPO ---------- */
+.hero3 { background: var(--c-ink); color: var(--c-on-dark); padding: clamp(2.5rem, 6vw, 5.5rem) 0 clamp(3.5rem, 7vw, 6rem); }
+.hero3 > .ondas { z-index: 1; opacity: .16; color: var(--c-gold-soft); }
+.hero3__grid { z-index: 2; }
+.hero3 .hero__title { color: var(--c-white); }
+.hero3 .hero__title { font-size: clamp(2.25rem, 4.7vw, 4rem); max-width: 14ch; }
+.hero3__sub { color: var(--c-on-dark); }
+.hero3__sub strong { color: var(--c-gold-soft); }
+.hero3 .pill { background: rgba(217, 190, 140, .14); color: var(--c-gold-soft); }
+
+/* Parcelas: dois cartões com a foto dos aparelhos */
+.hero3 .precos { display: grid; grid-template-columns: repeat(2, auto); justify-content: start; gap: .75rem; background: none; border: 0; border-radius: 0; margin-top: 2rem; }
+.hero3 .preco {
+  display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: .9rem;
+  padding: .85rem 1.1rem .85rem .85rem; border-radius: 18px;
+  background: rgba(255, 255, 255, .06); border: 1px solid rgba(217, 190, 140, .28);
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+}
+.hero3 .preco + .preco { border-left: 1px solid rgba(217, 190, 140, .28); }
+.preco__img { display: grid; place-items: center; width: 4.25rem; height: 4.25rem; border-radius: 50%; background: var(--c-cream); overflow: hidden; }
+.preco__img img { height: 3.4rem; width: auto; }
+.preco__img--par img { height: 3.1rem; }
+.hero3 .preco__label { color: var(--c-gold-soft); font-size: .9375rem; }
+.hero3 .preco__valor { color: var(--c-white); }
+.hero3 .preco__valor strong { font-weight: 600; font-size: clamp(1.875rem, 2.9vw, 2.375rem); }
+.hero3 .preco__valor span { color: var(--c-on-dark-muted); }
+.hero3 a.precos--alt { display: inline-grid; grid-template-columns: auto; }
+.hero3 a.precos--alt:hover { background: none; }
+.hero3 a.precos--alt:hover .preco { border-color: var(--c-gold-soft); }
+.hero3 .preco__alt { color: var(--c-white); }
+.hero3 .preco__alt::after { color: var(--c-gold-soft); }
+
+.hero3__actions { margin-top: 2rem; }
+
+/* Bancos com logotipo */
+.hero3 .bancos-strip { margin-top: 2rem; }
+.hero3 .bancos-strip__label { color: var(--c-on-dark-muted); }
+.hero3 .banco-chip { min-height: 3rem; padding: .5rem 1.1rem; background: var(--c-white); border: 0; border-radius: 12px; transition: transform .2s ease; }
+.hero3 .banco-chip img { height: 1.35rem; }
+.hero3 .banco-chip img[src*="caixa"] { height: 1.5rem; }
+@media (hover: hover) { .hero3 .banco-chip:hover { transform: translateY(-2px); } }
+.hero3 .hero3__legal { color: var(--c-on-dark-muted); max-width: 58ch; }
+.hero3 .hero3__legal a { color: var(--c-white); }
+
+/* Foto ocupando a metade direita da seção, de ponta a ponta */
+.hero3__visual .slot { border-radius: 0; background: var(--c-ink-2); }
+.hero3__visual .slot img { transform: none; object-fit: cover; object-position: 50% 30%; }
+.hero3__visual::after { content: ""; position: absolute; inset: 0; pointer-events: none; }
+@media (min-width: 1000px) {
+  .hero3 { min-height: min(52rem, calc(100svh - 4rem)); display: flex; align-items: center; }
+  .hero3 > .container { width: 100%; }
+  .hero3__grid { position: static; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+  .hero3__grid > div:first-child { position: relative; z-index: 2; }
+  .hero3__visual { position: absolute; top: 0; right: 0; bottom: 0; width: 48vw; z-index: 0; }
+  .hero3__grid .hero3__visual { position: absolute; }
+  .hero3__visual .slot { position: absolute; inset: 0; aspect-ratio: auto; height: 100%; }
+  .hero3__visual::after { background: linear-gradient(90deg, var(--c-ink) 0%, rgba(22, 21, 19, .55) 22%, rgba(22, 21, 19, 0) 48%), linear-gradient(0deg, rgba(22, 21, 19, .45) 0%, rgba(22, 21, 19, 0) 30%); }
+  .badge-7 { left: auto; right: clamp(1.5rem, 4vw, 4rem); bottom: auto; top: min(34rem, 62%); z-index: 2; }
+}
+@media (min-width: 1000px) and (max-width: 1239px) { .hero3__visual { width: 44vw; } .hero3 .hero__title { max-width: 12ch; } }
+.badge-7 { box-shadow: 0 18px 40px -12px rgba(0, 0, 0, .55); }
+
+@media (max-width: 999px) {
+  .hero3 { padding-top: 0; }
+  .hero3__visual { order: -1; margin-inline: calc(-1 * var(--gutter)); }
+  .hero3__visual .slot { aspect-ratio: 5 / 4; }
+  .hero3__visual::after { background: linear-gradient(0deg, var(--c-ink) 0%, rgba(22, 21, 19, 0) 45%); }
+  .badge-7 { left: auto; right: var(--gutter); bottom: 1.25rem; z-index: 2; }
+  .hero3__grid { gap: 1rem; }
+}
+@media (max-width: 599px) {
+  .hero3 { padding-top: 0; }
+  .hero3__visual .slot { aspect-ratio: 4 / 3; }
+  .hero3__visual .slot img { object-position: 50% 22%; }
+  .badge-7 { bottom: .75rem; }
+  .hero3 .hero__title { margin-top: .9rem; }
+  .hero3 .precos { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; }
+  .hero3 .preco { grid-template-columns: minmax(0, 1fr); justify-items: start; gap: .5rem; padding: .75rem; border-radius: 14px; }
+  .preco__img { width: 3.25rem; height: 3.25rem; }
+  .preco__img img { height: 2.6rem; }
+  .preco__img--par img { height: 2.4rem; }
+  .hero3 .preco__valor strong { font-size: clamp(1.5rem, 7vw, 1.875rem); }
+  .hero3 .bancos-strip { gap: .6rem; }
+  .hero3 .bancos-strip__label { width: 100%; }
+  .hero3 .banco-chip { flex: 1 1 0; min-width: 0; }
+  .hero3 .banco-chip img { height: 1.1rem; max-width: 100%; }
+  .hero3 .banco-chip img[src*="caixa"] { height: 1.25rem; }
+}
+
+/* ---------- 02. SIMULADOR: passos numerados ---------- */
+.sim3__form { counter-reset: passo; }
+.sim3__legend { display: flex; align-items: center; gap: .65rem; font-size: 1.125rem; }
+.sim3__group > .sim3__legend::before, .prazo-top > .sim3__legend::before {
+  counter-increment: passo; content: counter(passo);
+  display: inline-grid; place-items: center; flex: none; width: 1.85rem; height: 1.85rem; border-radius: 50%;
+  background: var(--c-gold); color: var(--c-ink); font-size: .9375rem; font-weight: 700;
+}
+.sim3__info { padding-left: 2.5rem; }
+.ticks { padding-inline: .2rem; }
+.chip span.chip__img { padding: 0; min-height: 0; gap: 0; border-radius: 50%; white-space: normal; transition: none; }
+.chip__img { display: inline-grid; place-items: center; width: 2.25rem; height: 2.25rem; border-radius: 50%; background: var(--c-white); flex: none; }
+.chip__img img { height: 1.75rem; width: auto; }
+.chip__img--par img { height: 1.6rem; }
+.seg .chip > span { padding-left: .4rem; }
+.sim3 { border-radius: 24px; }
+.sim3__result { border-top: 4px solid var(--c-gold); }
+@media (min-width: 1000px) { .sim3__result { border-top: 0; border-left: 4px solid var(--c-gold); } }
+.sim3__price strong { font-weight: 600; }
+@media (max-width: 599px) {
+  .sim3__info { padding-left: 0; }
+  .chip__img { width: 1.85rem; height: 1.85rem; }
+  .chip__img img { height: 1.4rem; }
+  .sim3 .seg .chip > span { flex-direction: column; padding-block: .6rem; gap: 6px; }
+  .chip span.chip__img { width: 2.25rem; height: 2.25rem; }
+  .chip span.chip__img img { height: 1.75rem; }
+}
+
+/* ---------- 03. INSTITUIÇÕES: cartões com o logotipo ---------- */
+.bank-card { padding: 0; gap: 0; overflow: hidden; background: var(--c-white); border: 1px solid var(--c-line); border-radius: 20px; transition: transform .25s ease, box-shadow .25s ease; }
+@media (hover: hover) { .bank-card:hover { transform: translateY(-4px); box-shadow: 0 24px 50px -28px rgba(22, 21, 19, .35); } }
+.bank-card .bank-card__logo { display: grid; place-items: center; min-height: 8.5rem; padding: 1.75rem; background: var(--c-cream); }
+.bank-card .bank-card__logo img { width: auto; max-width: 78%; max-height: 2.75rem; }
+.bank-card .bank-card__logo img[src*="caixa"] { max-height: 2.5rem; }
+.bank-card__produto { padding: 1.25rem 1.5rem 0; font-size: 1.0625rem; font-weight: 600; color: var(--c-ink); }
+.bank-card .btn { margin: 1rem 1.5rem 1.5rem; }
+@media (min-width: 960px) { .bank-card .bank-card__logo { flex-direction: row; } }
+
+/* ---------- 04. QUANTO CUSTA ---------- */
+.card-ic { border-radius: 20px; transition: transform .25s ease; }
+@media (hover: hover) { .card-ic:hover { transform: translateY(-3px); } }
+.card-ic .ic-tile { background: var(--c-gold); color: var(--c-ink); }
+
+/* ---------- 06. MARCAS ---------- */
+.brand-card { border-radius: 24px; }
+
+/* ---------- 07. TESTE GRATUITO ---------- */
+.teste3 .h2 { font-weight: 400; }
+.teste3__momentos li { border-radius: 18px; }
+
+/* ---------- 08. ATENDIMENTO: foto ocupando a lateral da seção ---------- */
+.atendimento__foto .slot img { transform: none; object-position: 50% 30%; }
+@media (min-width: 960px) {
+  #atendimento { padding-block: clamp(6rem, 10vw, 9rem); }
+  #atendimento .atendimento__grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  #atendimento .atendimento__foto { position: absolute; top: 0; bottom: 0; left: 0; width: 46vw; }
+  #atendimento .atendimento__foto .slot { position: absolute; inset: 0; aspect-ratio: auto; height: 100%; border-radius: 0 28px 28px 0; }
+  #atendimento .atendimento__grid > div:last-child { grid-column: 2; }
+  .atendimento__desde { left: auto; right: 1.75rem; bottom: 1.75rem; }
+}
+@media (max-width: 959px) {
+  .atendimento__foto { margin-inline: calc(-1 * var(--gutter)); }
+  .atendimento__foto .slot { border-radius: 0; aspect-ratio: 4 / 3; }
+}
+</style>
 </head>
 
 <body>
@@ -1229,7 +1422,7 @@ section[id], [id="condicoes-comerciais"] { scroll-margin-top: 0; }
     <!-- =================================================================
          01. HERO
          =================================================================== -->
-    <section class="hero3" id="inicio" aria-labelledby="hero-titulo">
+    <section class="hero3 on-dark" id="inicio" aria-labelledby="hero-titulo">
       <svg class="ondas" viewBox="0 0 1200 400" preserveAspectRatio="none" aria-hidden="true"><use href="#ondas"/></svg>
       <div class="container hero3__grid">
         <div>
@@ -1240,12 +1433,12 @@ section[id], [id="condicoes-comerciais"] { scroll-margin-top: 0; }
           <!-- Parcelas: na publicação, só com credito.homologado = true -->
           <div class="precos" data-block="hero-cenarios">
             <div class="preco">
-              <span class="picto" aria-hidden="true"><svg><use href="#aparelho"/></svg></span>
+              <span class="preco__img" aria-hidden="true"><img src="./ativos/aparelho-1.webp" alt="" width="88" height="238"></span>
               <div><span class="preco__label">1 aparelho</span>
                 <span class="preco__valor"><small>R$</small><strong data-out="hero.1.parcela"></strong><span>/mês*</span></span></div>
             </div>
             <div class="preco">
-              <span class="picto" aria-hidden="true"><svg><use href="#aparelho"/></svg><svg><use href="#aparelho"/></svg></span>
+              <span class="preco__img preco__img--par" aria-hidden="true"><img src="./ativos/aparelho-2.webp" alt="" width="288" height="308"></span>
               <div><span class="preco__label">2 aparelhos</span>
                 <span class="preco__valor"><small>R$</small><strong data-out="hero.2.parcela"></strong><span>/mês*</span></span></div>
             </div>
@@ -1258,7 +1451,7 @@ section[id], [id="condicoes-comerciais"] { scroll-margin-top: 0; }
 
           <div class="hero3__actions">
             <a class="btn btn--primary" id="hero-cta" href="#formulario" data-cta="hero_agendar_teste" data-interest="teste_gratuito">Quero testar gratuitamente</a>
-            <a class="btn btn--outline" href="#formulario" data-whatsapp="credito" data-cta="hero_whatsapp"><svg aria-hidden="true"><use href="#i-conversa"/></svg>Tire suas dúvidas pelo WhatsApp</a>
+            <a class="btn btn--ghost-dark" href="#formulario" data-whatsapp="credito" data-cta="hero_whatsapp"><svg aria-hidden="true"><use href="#i-conversa"/></svg>Tire suas dúvidas pelo WhatsApp</a>
           </div>
 
           <div class="bancos-strip">
@@ -1290,8 +1483,8 @@ section[id], [id="condicoes-comerciais"] { scroll-margin-top: 0; }
             <fieldset class="sim3__group">
               <legend class="sim3__legend">Quantos aparelhos?</legend>
               <div class="seg" id="sim-aparelhos">
-                <label class="chip"><input type="radio" name="aparelhos" value="1"><span><span class="picto" aria-hidden="true"><svg><use href="#aparelho"/></svg></span>1 aparelho</span></label>
-                <label class="chip"><input type="radio" name="aparelhos" value="2"><span><span class="picto" aria-hidden="true"><svg><use href="#aparelho"/></svg><svg><use href="#aparelho"/></svg></span>2 aparelhos</span></label>
+                <label class="chip"><input type="radio" name="aparelhos" value="1"><span><span class="chip__img" aria-hidden="true"><img src="./ativos/aparelho-1.webp" alt="" width="88" height="238"></span>1 aparelho</span></label>
+                <label class="chip"><input type="radio" name="aparelhos" value="2"><span><span class="chip__img chip__img--par" aria-hidden="true"><img src="./ativos/aparelho-2.webp" alt="" width="288" height="308"></span>2 aparelhos</span></label>
               </div>
               <p class="sim3__info">A indicação de um ou dois aparelhos depende da avaliação especializada.</p>
             </fieldset>
@@ -1669,9 +1862,9 @@ section[id], [id="condicoes-comerciais"] { scroll-margin-top: 0; }
          --------------------------------------------------------------- */
       instituicoes: [
         // logo: caminho do logotipo oficial (somente com autorização de uso). Sem logo, o nome aparece em tipografia.
-        { nome: "Banco do Brasil", nomeCurto: "Banco do Brasil", logo: null, produto: "BB Crédito Acessibilidade",
+        { nome: "Banco do Brasil", nomeCurto: "Banco do Brasil", logo: "./ativos/banco-do-brasil.svg", produto: "BB Crédito Acessibilidade",
           url: "https://www.bb.com.br/site/pra-voce/financiamentos/produtos-e-servicos-para-pessoas-com-deficiencia/" },
-        { nome: "Caixa Econômica Federal", nomeCurto: "Caixa", logo: null, produto: "Crédito PcD CAIXA",
+        { nome: "Caixa Econômica Federal", nomeCurto: "Caixa", logo: "./ativos/caixa.svg", produto: "Crédito PcD CAIXA",
           url: "https://www.caixa.gov.br/voce/credito-financiamento/financiamentos/credito-pcd/Paginas/default.aspx" }
       ],
 
@@ -1803,9 +1996,9 @@ section[id], [id="condicoes-comerciais"] { scroll-margin-top: 0; }
       imagens: {
         "logo": { src: "./ativos/opimed-logo.png", alt: "Opimed" },
         "logo-negativo": { src: "./ativos/opimed-logo.png", alt: "Opimed", inverter: true },
-        "hero-pessoa": { src: "./ativos/foto-abertura.webp", alt: "Mulher sorrindo em casa", prioridade: true },
+        "hero-pessoa": { src: "./ativos/foto-abertura-cheia.webp", alt: "Mulher sorrindo em casa", prioridade: true },
         "tecnologia-produto": { src: "./ativos/signia-produto.webp", alt: "Par de aparelhos auditivos recarregáveis" },
-        "atendimento-equipe": { src: "./ativos/foto-institucional.webp", alt: "Casal sorrindo abraçado" }
+        "atendimento-equipe": { src: "./ativos/foto-institucional-cheia.webp", alt: "Casal sorrindo abraçado" }
       },
 
       /* ---------------------------------------------------------------
