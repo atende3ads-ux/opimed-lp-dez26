@@ -325,6 +325,15 @@ button{font:inherit;color:inherit}
   .scarcity{font-size:.875rem}
 }
 @media print{.site-header,.mobile-bar,.review-banner{display:none}}
+/* Tratamento visual alinhado à LP regional. */
+h1, h2, h3 { text-wrap: balance; }
+main > .sec + .sec { border-top: 1px solid var(--gold-line); }
+.hero-title { font-weight: 650; }
+.hero-title .kicker { padding: 0; background: none; color: var(--ink); }
+.hero-title .offer-hl::after { content: none; }
+.hero-photo .frame img { object-position: 54% 45%; }
+.about .frame img { object-position: 50% 40%; }
+@media (max-width: 599px) { .brand img { height: 40px; } }
 </style>
 </head>
 <body>
@@ -384,7 +393,7 @@ button{font:inherit;color:inherit}
       <li><span class="ck" aria-hidden="true"><svg><use href="#i-ok"/></svg></span>Decida sem compromisso de compra</li>
     </ol>
 
-    <figure class="media hero-photo" data-img="hero" data-img-eager="true"><div class="frame bleed"></div></figure>
+    <figure class="media hero-photo" data-img="hero" data-img-eager="true"><div class="frame"></div></figure>
 
     <section class="quiz" id="questionario" tabindex="-1" aria-labelledby="qz-title">
       <div class="qz-top">
@@ -436,7 +445,7 @@ button{font:inherit;color:inherit}
   <div class="wrap">
     <h2 id="models-title" data-reveal>Conheça alguns aparelhos.</h2>
     <ul class="prod-grid js-only" role="list" data-modelos></ul>
-    <span class="rev-note" data-rev-only>Marcas, modelos, imagens e autorização de uso a validar (mesma pendência da LP A). Sem a imagem da ReSound no pacote: ver NOTAS-3ADS.md.</span>
+    <span class="rev-note" data-rev-only>Marcas, modelos, imagens e autorização de uso a validar (mesma pendência da LP A). A foto da linha ReSound Nexia precisa ser confirmada para o modelo Nexia 88.</span>
   </div>
 </section>
 
@@ -444,7 +453,7 @@ button{font:inherit;color:inherit}
 <section class="sec cream about" id="opimed" aria-labelledby="about-title">
   <div class="wrap about-grid">
     <div class="about-photo" data-reveal>
-      <figure class="media" data-img="atendimento"><div class="frame bleed"></div></figure>
+      <figure class="media" data-img="atendimento"><div class="frame"></div></figure>
     </div>
     <div data-reveal>
       <h2 id="about-title">Desde 1989 cuidando da audição.</h2>
@@ -548,16 +557,16 @@ window.OPIMED_LP_CONFIG = {
   },
   institucional: { razaoSocial: 'Opimed do Brasil Ltda.', cnpj: '01.191.654/0001-02' },
 
-  /* IMAGENS: cópias do pacote da LP A em ./ativos. Se uma imagem falhar, a página mostra o grafismo. */
+  /* IMAGENS: fotos da campanha e acervo Opimed em ./ativos. */
   marca: { logoSrc: './ativos/opimed-logo.png', logoAlt: 'Opimed' },
   imagens: {
-    hero:        { src: './ativos/foto-abertura.webp', alt: 'Mulher sorrindo em casa', largura: 1024, altura: 1024, descricao: 'Foto da LP A' },
-    atendimento: { src: './ativos/foto-institucional.webp', alt: 'Casal sorrindo abraçado', largura: 1000, altura: 700, descricao: 'Foto da LP A' }
+    hero:        { src: './ativos/foto-teste-em-casa.webp', alt: 'Duas gerações conversam à mesa', largura: 1400, altura: 935, descricao: 'Experiência no dia a dia' },
+    atendimento: { src: './ativos/foto-sobre-opimed.webp', alt: 'Amigos conversam sentados à mesa', largura: 1200, altura: 1594, descricao: 'Imagem institucional' }
   },
   modelos: [
-    { marca: 'Widex',   modelo: 'Allure',                 logo: './ativos/widex-logo.png',  produto: './ativos/widex-produto.webp',  alt: 'Par de aparelhos auditivos Widex Allure' },
-    { marca: 'Signia',  modelo: 'Pure Charge&Go BCT IX',  logo: './ativos/signia-logo.png', produto: './ativos/signia-produto.webp', alt: 'Par de aparelhos auditivos Signia Pure' },
-    { marca: 'ReSound', modelo: 'Nexia 88',               logo: '',                         produto: '',                             alt: 'Aparelho auditivo ReSound Nexia 88', descricao: 'Foto oficial do ReSound Nexia 88 e logotipo ReSound a fornecer' }
+    { marca: 'Widex',   modelo: 'Allure',                 logo: './ativos/widex-logo.png',  produto: './ativos/widex-allure.webp',  alt: 'Par de aparelhos auditivos Widex Allure' },
+    { marca: 'Signia',  modelo: 'Pure Charge&Go BCT IX',  logo: './ativos/signia-logo.png', produto: './ativos/signia-pure-bct-ix.webp', alt: 'Par de aparelhos auditivos Signia Pure' },
+    { marca: 'ReSound', modelo: 'Nexia 88', logo: './ativos/resound-logo.png', produto: './ativos/resound-nexia.webp', alt: 'Aparelho auditivo ReSound Nexia', descricao: 'Imagem da linha Nexia' }
   ],
 
   formulario: {

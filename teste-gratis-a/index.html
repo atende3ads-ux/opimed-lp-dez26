@@ -474,11 +474,10 @@ h1, h2, h3, .qz-q { text-wrap: balance; }
 .site-footer .brand-neg img { height: 44px; }
 @media (max-width: 599px) { .brand img { height: 40px; } }
 
-/* 3. Fotos: os arquivos trazem moldura transparente arredondada (aparecia uma faixa bege em volta)
-      e a foto institucional traz o logotipo Opimed aplicado no canto (aparecia ao lado do selo 1989).
-      Recorte só por CSS, sem alterar os arquivos. */
-.hero-photo .frame img { transform: scale(1.14); }
-.about-photo .frame img { transform: scale(1.24); transform-origin: 70% 20%; }
+/* 3. Fotos e divisões entre seções, seguindo o tratamento visual da LP regional. */
+.hero-photo .frame img { object-position: 55% 50%; }
+.about-photo .frame img { object-position: 50% 45%; }
+main > .sec + .sec { border-top: 1px solid var(--gold-line); }
 
 /* 4. Formulário: estado de hover nos campos (mesmo comportamento da LP Ofertas) */
 .field input:hover, .field select:hover { border-color: var(--ink-3); }
@@ -831,13 +830,13 @@ window.OPIMED_LP_CONFIG = {
     logoAlt: 'Opimed'
   },
   marcas: [
-    { nome: 'Widex',  logo: './ativos/widex-logo.png', produto: './ativos/widex-produto.webp', alt: 'Aparelhos auditivos Widex' },
-    { nome: 'Signia', logo: './ativos/signia-logo.png', produto: './ativos/signia-produto.webp', alt: 'Aparelhos auditivos Signia' }
+    { nome: 'Widex',  logo: './ativos/widex-logo.png', produto: './ativos/widex-allure.webp', alt: 'Aparelhos auditivos Widex' },
+    { nome: 'Signia', logo: './ativos/signia-logo.png', produto: './ativos/signia-pure-bct-ix.webp', alt: 'Aparelhos auditivos Signia' }
   ],
   imagens: {
-    hero:        { src: './ativos/foto-abertura.webp', alt: 'Mulher sorrindo em casa', largura: 1024, altura: 1024, descricao: 'Pessoa madura sorrindo em momento cotidiano (foto oficial do site; ideal: foto de conversa ou encontro)' },
-    produto:     { src: './ativos/signia-produto.webp', alt: 'Par de aparelhos auditivos recarregáveis', largura: 1024, altura: 1024, descricao: 'Imagem oficial de produto, fundo transparente' },
-    atendimento: { src: './ativos/foto-institucional.webp', alt: 'Casal sorrindo abraçado', largura: 1200, altura: 1000, descricao: 'Foto real de atendimento Opimed (ideal) ou pessoas no dia a dia' }
+    hero:        { src: './ativos/foto-teste-em-casa.webp', alt: 'Casal dançando na sala de casa', largura: 1920, altura: 1002, descricao: 'Experiência no dia a dia' },
+    produto:     { src: './ativos/signia-pure-bct-ix.webp', alt: 'Par de aparelhos auditivos recarregáveis', largura: 1024, altura: 1024, descricao: 'Imagem oficial de produto, fundo transparente' },
+    atendimento: { src: './ativos/foto-sobre-opimed.webp', alt: 'Fonoaudióloga da Opimed em atendimento com paciente', largura: 1200, altura: 896, descricao: 'Imagem institucional' }
   },
 
   formulario: {
