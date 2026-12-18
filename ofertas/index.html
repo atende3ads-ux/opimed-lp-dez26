@@ -1370,6 +1370,7 @@ section[id], [id="condicoes-comerciais"] { scroll-margin-top: 0; }
   .atendimento__foto .slot { border-radius: 0; aspect-ratio: 4 / 3; }
 }
 </style>
+<link rel="stylesheet" href="../padrao/secoes.css">
 </head>
 
 <body>
@@ -1452,12 +1453,12 @@ section[id], [id="condicoes-comerciais"] { scroll-margin-top: 0; }
           <div class="precos" data-block="hero-cenarios">
             <div class="preco">
               <span class="preco__img" aria-hidden="true"><img src="./ativos/aparelho-1.webp" alt="" width="88" height="238"></span>
-              <div><span class="preco__label">1 aparelho</span>
+              <div><span class="preco__label">1 aparelho auditivo</span>
                 <span class="preco__valor"><small>R$</small><strong data-out="hero.1.parcela"></strong><span>/mês*</span></span></div>
             </div>
             <div class="preco">
               <span class="preco__img preco__img--par" aria-hidden="true"><img src="./ativos/aparelho-2.webp" alt="" width="288" height="308"></span>
-              <div><span class="preco__label">2 aparelhos</span>
+              <div><span class="preco__label">2 aparelhos auditivos</span>
                 <span class="preco__valor"><small>R$</small><strong data-out="hero.2.parcela"></strong><span>/mês*</span></span></div>
             </div>
           </div>
@@ -1468,7 +1469,7 @@ section[id], [id="condicoes-comerciais"] { scroll-margin-top: 0; }
           </a>
 
           <div class="hero3__actions">
-            <a class="btn btn--primary" id="hero-cta" href="#formulario" data-cta="hero_agendar_teste" data-interest="teste_gratuito">Quero testar gratuitamente</a>
+            <a class="btn btn--primary" id="hero-cta" href="#formulario" data-cta="hero_agendar_teste" data-interest="teste_gratuito">Quero experimentar gratuitamente</a>
             <a class="btn btn--ghost-dark" href="#formulario" data-whatsapp="credito" data-cta="hero_whatsapp"><svg aria-hidden="true"><use href="#i-conversa"/></svg>Tire suas dúvidas pelo WhatsApp</a>
           </div>
 
@@ -1494,7 +1495,6 @@ section[id], [id="condicoes-comerciais"] { scroll-margin-top: 0; }
       <div class="container">
         <header class="section-head section-head--split">
           <div><p class="eyebrow">Simulador</p><h2 class="h2" id="sim-titulo">Descubra quanto fica a sua parcela.</h2></div>
-          <p class="lead">Leva segundos. Sem cadastro e sem dados pessoais.</p>
         </header>
 
         <div class="sim3" data-anim>
@@ -1534,7 +1534,7 @@ section[id], [id="condicoes-comerciais"] { scroll-margin-top: 0; }
               </div>
               <div class="sim3__actions">
                 <a class="btn btn--gold" href="#formulario" data-cta="simulador_agendar_teste" data-interest="teste_gratuito">Quero testar gratuitamente</a>
-                <a class="btn btn--ghost-dark" href="#formulario" data-whatsapp="simulador" data-cta="simulador_whatsapp"><svg aria-hidden="true"><use href="#i-conversa"/></svg>Tire suas dúvidas pelo WhatsApp</a>
+                <a class="btn btn--ghost-dark" href="#formulario" data-whatsapp="simulador" data-cta="simulador_whatsapp"><svg aria-hidden="true"><use href="#i-conversa"/></svg><span id="sim-whatsapp-label">Tire suas dúvidas pelo WhatsApp</span></a>
               </div>
               <p class="sim3__legal" id="sim-legal"></p>
             </div>
@@ -1587,8 +1587,7 @@ section[id], [id="condicoes-comerciais"] { scroll-margin-top: 0; }
             <div class="escala3__labels"><span>Essencial</span><span>Intermediária</span><span>Avançada</span></div>
           </div>
           <div class="preco3__actions">
-            <a class="btn btn--primary" href="#simulador" data-cta="preco_simular">Simule sua parcela</a>
-            <a class="link-arrow" href="#formulario" data-cta="preco_teste" data-interest="teste_gratuito">Quero testar gratuitamente</a>
+            <a class="btn btn--primary" href="#" data-whatsapp="linhas" data-cta="preco_linhas">Quero conhecer todas as linhas</a>
           </div>
         </div>
         <div class="cards-ic">
@@ -1600,74 +1599,179 @@ section[id], [id="condicoes-comerciais"] { scroll-margin-top: 0; }
       </div>
     </section>
 
-    <!-- =================================================================
-         05. TECNOLOGIA (atributos em torno do produto)
-         [VALIDAÇÃO SUCESSO DO CLIENTE] escopo de cada atributo em OPIMED_LP_CONFIG.atributos
-         =================================================================== -->
-    <section class="section section--dark on-dark tec3" id="tecnologia" aria-labelledby="tecnologia-titulo">
-      <div class="container">
-        <header class="tec3__head">
-          <p class="eyebrow">Tecnologia auditiva</p>
-          <h2 class="h2" id="tecnologia-titulo">Tecnologia que faz a diferença no seu dia a dia.</h2>
+    <div id="opimed-padrao" data-origem="Crédito Acessibilidade" data-formulario="formulario">
+<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="0" height="0" style="position:absolute"><defs>
+<symbol id="opm-i-bateria" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="7" width="17" height="10" rx="2.5"></rect><path d="M22 10.5v3M6.5 10.5v3M10 10.5v3M13.5 10.5v3"></path></g></symbol>
+<symbol id="opm-i-bluetooth" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M7 7.5l10 9-5 4.5V3l5 4.5-10 9"></path></symbol>
+<symbol id="opm-i-app" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"></rect><path d="M10.5 18h3M9.5 9h5M9.5 12h3"></path></g></symbol>
+<symbol id="opm-i-orelha" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 9.5a5.5 5.5 0 0 1 11 0c0 3.5-3 4.5-3 7a3.5 3.5 0 0 1-6.5 1.8"></path><path d="M10 10a2.5 2.5 0 0 1 5 0c0 1.5-1.5 2-1.5 3"></path></g></symbol>
+<symbol id="opm-ondas" viewBox="0 0 1200 400" preserveAspectRatio="none">
+        <g fill="none" stroke="currentColor" stroke-width="1.25" vector-effect="non-scaling-stroke">
+          <path d="M0 132 C150 92,300 172,450 132 S750 92,900 132 S1100 172,1200 132"></path>
+          <path d="M0 160 C160 112,310 208,460 160 S760 112,910 160 S1110 208,1200 160"></path>
+          <path d="M0 188 C170 132,320 244,470 188 S770 132,920 188 S1120 244,1200 188"></path>
+          <path d="M0 216 C180 152,330 280,480 216 S780 152,930 216 S1130 280,1200 216"></path>
+          <path d="M0 244 C190 172,340 316,490 244 S790 172,940 244 S1140 316,1200 244"></path>
+          <path d="M0 272 C200 192,350 352,500 272 S800 192,950 272 S1150 352,1200 272"></path>
+          <path d="M0 300 C210 212,360 388,510 300 S810 212,960 300 S1160 388,1200 300"></path>
+        </g>
+      </symbol>
+<symbol id="opm-i-ia" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M10 3.5l1.7 4.8 4.8 1.7-4.8 1.7L10 16.5l-1.7-4.8L3.5 10l4.8-1.7z"></path><path d="M18 14l.8 2.2 2.2.8-2.2.8L18 20l-.8-2.2-2.2-.8 2.2-.8z"></path></g></symbol>
+<symbol id="opm-i-gota" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c3 4.2 6 7.6 6 11a6 6 0 0 1-12 0c0-3.4 3-6.8 6-11Z"></path><path d="M9.5 14.5a2.5 2.5 0 0 0 2.5 2.5"></path></g></symbol>
+<symbol id="opm-i-escudo" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 2.8v5.7c0 4.6-3 7.7-7 9.5-4-1.8-7-4.9-7-9.5V5.8z"></path><path d="M9 12l2.2 2.2L15.5 10"></path></g></symbol>
+<symbol id="opm-i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 12.5l4.2 4.2L19 7"></path></symbol>
+<symbol id="opm-i-family" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="8" cy="7.5" r="2.8"></circle><circle cx="16.5" cy="9" r="2.2"></circle><path d="M3 19a5 5 0 0 1 10 0M13 19a3.8 3.8 0 0 1 7.5 0"></path></symbol>
+<symbol id="opm-i-tv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="12" rx="2"></rect><path d="M9 21h6M8 3l4 3 4-3"></path></symbol>
+<symbol id="opm-i-friends" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h4l-.5 6a1.5 1.5 0 0 1-3 0L7 3zM13 3h4l-.5 6a1.5 1.5 0 0 1-3 0L13 3zM9 10.5V20M15 10.5V20M6.5 20h5M12.5 20h5"></path></symbol>
+<symbol id="opm-i-music" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13"></path><circle cx="6.5" cy="18" r="2.5"></circle><circle cx="17.5" cy="16" r="2.5"></circle></symbol>
+<symbol id="opm-i-work" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"></rect><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M3 12.5h18"></path></symbol>
+<symbol id="opm-i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"></path></symbol>
+<symbol id="opm-i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M5 3h3.5l1.5 4.5-2 1.5a12 12 0 0 0 7 7l1.5-2 4.5 1.5V19a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"></path></symbol>
+<symbol id="opm-i-conversa" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5a8.5 8.5 0 0 0-7.4 12.7L3.5 20.5l4.4-1.1A8.5 8.5 0 1 0 12 3.5Z"></path><path d="M8.8 9.2c.2 2.6 2.5 5 5.2 5.4l1.2-1.2-1.6-1-.9.6a3.6 3.6 0 0 1-2-2l.6-.9-1-1.6-1.5.7Z"></path></g></symbol>
+<symbol id="opm-i-ear" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 9a5 5 0 0 1 10 0c0 3-3 4-3 6.5a3 3 0 0 1-5.5 1.6"></path><path d="M10 9.5a2 2 0 0 1 4 0c0 1.2-1.2 1.6-1.2 2.6"></path></g></symbol>
+<symbol id="opm-i-layers" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 4 3.5 8.5 12 13l8.5-4.5Z"></path><path d="M3.5 12.5 12 17l8.5-4.5M3.5 16.5 12 21l8.5-4.5"></path></g></symbol>
+<symbol id="opm-i-heart" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10Z"></path></symbol>
+<symbol id="opm-i-tune" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"></path><circle cx="16" cy="7" r="2"></circle><circle cx="10" cy="17" r="2"></circle></g></symbol>
+<symbol id="opm-i-shield" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5 5 6v5.5c0 4.3 3 7.6 7 9 4-1.4 7-4.7 7-9V6Z"></path><path d="M9 12l2 2 4-4"></path></g></symbol>
+<symbol id="opm-i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M7 4.5v15a1 1 0 0 0 1.52.85l12-7.5a1 1 0 0 0 0-1.7l-12-7.5A1 1 0 0 0 7 4.5Z"></path></symbol>
+<symbol id="opm-i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21c5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2Zm0 18.15c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.83 2.42a8.18 8.18 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.24 8.23Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.17.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.13-.15.17-.25.25-.42.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.28Z"></path></symbol>
+</defs></svg>
+<div class="op-cred">
+
+<!-- 01 | Tecnologia | Crédito Acessibilidade -->
+<section class="opm-section opm-section--dark opm-on-dark opm-tec3" id="tecnologia" aria-labelledby="opm-tecnologia-titulo">
+      <div class="opm-container">
+        <header class="opm-tec3__head">
+          <p class="opm-eyebrow">Tecnologia auditiva</p>
+          <h2 class="opm-h2" id="opm-tecnologia-titulo">Tecnologia que faz a diferença no seu dia a dia.</h2>
           <p>Recursos que você pode experimentar na Opimed.</p>
         </header>
-        <div class="tec3__stage">
-          <div class="tec3__col tec3__col--left" id="attrs-esq"></div>
-          <div class="tec3__disc" data-anim><figure class="slot" data-slot="tecnologia-produto"></figure></div>
-          <div class="tec3__col" id="attrs-dir"></div>
+        <div class="opm-tec3__stage">
+          <div class="opm-tec3__col opm-tec3__col--left" id="opm-attrs-esq"><div class="opm-attr"><span class="opm-ic-tile"><svg class="opm-ic" aria-hidden="true"><use href="#opm-i-bateria"></use></svg></span><div><strong>Recarregáveis</strong><span>Sem troca de pilhas.</span></div></div><div class="opm-attr"><span class="opm-ic-tile"><svg class="opm-ic" aria-hidden="true"><use href="#opm-i-bluetooth"></use></svg></span><div><strong>Conectividade</strong><span>Bluetooth com o celular e outros dispositivos.</span></div></div><div class="opm-attr"><span class="opm-ic-tile"><svg class="opm-ic" aria-hidden="true"><use href="#opm-i-app"></use></svg></span><div><strong>Controle por aplicativo</strong><span>Ajustes direto no celular.</span></div></div><div class="opm-attr"><span class="opm-ic-tile"><svg class="opm-ic" aria-hidden="true"><use href="#opm-i-orelha"></use></svg></span><div><strong>Discrição</strong><span>Formatos compactos e confortáveis.</span></div></div></div>
+          <div class="opm-tec3__disc"><figure class="opm-slot"><svg class="opm-ondas opm-slot__fallback" viewBox="0 0 1200 400" preserveAspectRatio="none" aria-hidden="true"><use href="#opm-ondas"></use></svg><img src="../padrao/aparelhos.webp" alt="Par de aparelhos auditivos recarregáveis" decoding="async" loading="eager"></figure></div>
+          <div class="opm-tec3__col" id="opm-attrs-dir"><div class="opm-attr"><span class="opm-ic-tile"><svg class="opm-ic" aria-hidden="true"><use href="#opm-i-ia"></use></svg></span><div><strong>Inteligência artificial*</strong><span>Som personalizado com recursos de IA.</span></div></div><div class="opm-attr"><span class="opm-ic-tile"><svg class="opm-ic" aria-hidden="true"><use href="#opm-i-gota"></use></svg></span><div><strong>Resistência à água e à poeira*</strong><span>Proteção contra suor e umidade.</span></div></div><div class="opm-attr"><span class="opm-ic-tile"><svg class="opm-ic" aria-hidden="true"><use href="#opm-i-escudo"></use></svg></span><div><strong>Garantia**</strong><span>Garantia Premium de até 5 anos.</span></div></div></div>
         </div>
-        <p class="tec3__note" id="tec-nota"></p>
+        <p class="opm-tec3__note" id="opm-tec-nota">*Em modelos selecionados. **Conforme o modelo e as condições vigentes.</p>
       </div>
     </section>
 
-    <!-- =================================================================
-         06. MULTIMARCAS
-         =================================================================== -->
-    <section class="section section--cream" id="marcas" aria-labelledby="marcas-titulo">
-      <div class="container marcas3__grid">
+<!-- 02 | Marcas | Crédito Acessibilidade -->
+<section class="opm-section opm-section--cream" id="marcas" aria-labelledby="opm-marcas-titulo">
+      <div class="opm-container opm-marcas3__grid">
         <div>
-          <p class="eyebrow">Liberdade de escolha</p>
-          <h2 class="h2" id="marcas-titulo">Mais de uma tecnologia. Uma escolha que faz sentido para você.</h2>
-          <p class="lead marcas3__text">Na Opimed, você tem a oportunidade de conhecer e experimentar tecnologias de diferentes marcas, com orientação especializada para escolher a solução adequada às suas necessidades.</p>
-          <ul class="marcas3__points">
-            <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Compare tecnologias na prática</li>
-            <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Orientação sem depender de uma única marca</li>
-            <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Escolha com segurança depois de experimentar</li>
+          <p class="opm-eyebrow">Liberdade de escolha</p>
+          <h2 class="opm-h2" id="opm-marcas-titulo">Mais de uma tecnologia. Uma escolha que faz sentido para você.</h2>
+          <p class="opm-lead opm-marcas3__text">Na Opimed, você tem a oportunidade de conhecer e experimentar tecnologias de diferentes marcas, com orientação especializada para escolher a solução adequada às suas necessidades.</p>
+          <ul class="opm-marcas3__points">
+            <li><svg class="opm-ic" aria-hidden="true"><use href="#opm-i-check"></use></svg>Compare tecnologias na prática</li>
+            <li><svg class="opm-ic" aria-hidden="true"><use href="#opm-i-check"></use></svg>Orientação sem depender de uma única marca</li>
+            <li><svg class="opm-ic" aria-hidden="true"><use href="#opm-i-check"></use></svg>Escolha com segurança depois de experimentar</li>
           </ul>
-          <a class="btn btn--primary" href="#formulario" data-cta="marcas_agendar_teste" data-interest="teste_gratuito">Quero testar gratuitamente</a>
+          <a class="opm-btn opm-btn--primary" href="#formulario" data-opm-form="teste" data-cta="marcas_agendar_teste" data-interest="teste_gratuito">Quero experimentar gratuitamente</a>
         </div>
-        <div class="brand-cards" id="brand-cards"></div>
+        <div class="opm-brand-cards" id="opm-brand-cards"><div class="opm-brand-card"><svg class="opm-ondas" viewBox="0 0 1200 400" preserveAspectRatio="none" aria-hidden="true"><use href="#opm-ondas"></use></svg><img src="../padrao/widex.png" alt="Widex" loading="eager"><span class="opm-brand-card__cap">Experimente na Opimed</span></div><div class="opm-brand-card"><svg class="opm-ondas" viewBox="0 0 1200 400" preserveAspectRatio="none" aria-hidden="true"><use href="#opm-ondas"></use></svg><img src="../padrao/signia.png" alt="Signia" loading="eager"><span class="opm-brand-card__cap">Experimente na Opimed</span></div></div>
       </div>
     </section>
 
-    <!-- =================================================================
-         07. TESTE GRATUITO
-         =================================================================== -->
-    <section class="section section--gold teste3" id="teste" aria-labelledby="teste-titulo">
-      <svg class="ondas" aria-hidden="true"><use href="#ondas"/></svg>
-      <div class="container teste3__grid">
-        <span class="teste3__numero" aria-hidden="true" data-cfg="testeDias"></span>
+<!-- 03 | Experimentação por 7 dias | Crédito Acessibilidade -->
+<section class="opm-section opm-section--gold opm-teste3" id="teste" aria-labelledby="opm-teste-titulo">
+      <svg class="opm-ondas" aria-hidden="true"><use href="#opm-ondas"></use></svg>
+      <div class="opm-container opm-teste3__grid">
+        <span class="opm-teste3__numero" aria-hidden="true">7</span>
         <div>
-          <p class="eyebrow">Teste gratuito</p>
-          <h2 class="h2" id="teste-titulo"><span class="sr-only" data-cfg="testeDias"></span> dias para experimentar ouvir melhor na sua rotina.</h2>
-          <p class="teste3__text">Durante os <span data-cfg="testeDias"></span> dias de teste gratuito, experimente o aparelho em situações que fazem parte da sua rotina.</p>
-          <ul role="list" class="teste3__momentos" data-anim aria-label="Momentos para experimentar">
-            <li><svg aria-hidden="true"><use href="#i-family"/></svg><b>Conversas em família</b></li>
-            <li><svg aria-hidden="true"><use href="#i-tv"/></svg><b>Televisão</b></li>
-            <li><svg aria-hidden="true"><use href="#i-friends"/></svg><b>Encontros com amigos</b></li>
-            <li><svg aria-hidden="true"><use href="#i-music"/></svg><b>Música</b></li>
-            <li><svg aria-hidden="true"><use href="#i-work"/></svg><b>Trabalho</b></li>
-            <li><svg aria-hidden="true"><use href="#i-sun"/></svg><b>Passeios</b></li>
-            <li><svg aria-hidden="true"><use href="#i-phone"/></svg><b>Ligações</b></li>
+          <p class="opm-eyebrow">Teste gratuito</p>
+          <h2 class="opm-h2" id="opm-teste-titulo"><span class="opm-sr-only">7</span> dias para experimentar ouvir melhor na sua rotina.</h2>
+          <p class="opm-teste3__text">Durante os <span>7</span> dias de teste gratuito, experimente o aparelho em situações que fazem parte da sua rotina.</p>
+          <ul role="list" class="opm-teste3__momentos" aria-label="Momentos para experimentar">
+            <li><svg aria-hidden="true"><use href="#opm-i-family"></use></svg><b>Conversas em família</b></li>
+            <li><svg aria-hidden="true"><use href="#opm-i-tv"></use></svg><b>Televisão</b></li>
+            <li><svg aria-hidden="true"><use href="#opm-i-friends"></use></svg><b>Encontros com amigos</b></li>
+            <li><svg aria-hidden="true"><use href="#opm-i-music"></use></svg><b>Música</b></li>
+            <li><svg aria-hidden="true"><use href="#opm-i-work"></use></svg><b>Trabalho</b></li>
+            <li><svg aria-hidden="true"><use href="#opm-i-sun"></use></svg><b>Passeios</b></li>
+            <li><svg aria-hidden="true"><use href="#opm-i-phone"></use></svg><b>Ligações</b></li>
           </ul>
-          <p class="teste3__text">Condições e critérios do teste apresentados no atendimento.</p>
-          <div class="teste3__actions">
-            <a class="btn btn--test-ink" href="#formulario" data-cta="teste_agendar" data-interest="teste_gratuito">Quero testar gratuitamente</a>
-            <a class="teste3__whatsapp" href="#formulario" data-whatsapp="teste" data-cta="teste_whatsapp"><svg aria-hidden="true"><use href="#i-conversa"/></svg>Tire suas dúvidas pelo WhatsApp</a>
+          <p class="opm-teste3__text">Condições e critérios do teste apresentados no atendimento.</p>
+          <div class="opm-teste3__actions">
+            <a class="opm-btn opm-btn--test-ink" href="#formulario" data-opm-form="teste" data-cta="teste_agendar" data-interest="teste_gratuito">Quero experimentar gratuitamente</a>
+            <a class="opm-teste3__whatsapp" href="#" data-whatsapp="teste" data-cta="teste_whatsapp"><svg aria-hidden="true"><use href="#opm-i-conversa"></use></svg>Tire suas dúvidas pelo WhatsApp</a>
           </div>
         </div>
       </div>
     </section>
+
+</div>
+<div class="op-reg">
+
+<!-- 04 | Cuidado e pós-compra | Regional de Goiânia -->
+<section class="opm-sec" id="opm-cuidado" aria-labelledby="opm-cuidado-titulo">
+  <div class="opm-wrap">
+    <div class="opm-sec-head">
+      <div>
+        <p class="opm-eyebrow">O jeito Opimed de cuidar</p>
+        <h2 class="opm-h2" id="opm-cuidado-titulo">Mais do que um aparelho auditivo, um cuidado com você.</h2>
+      </div>
+      <p class="opm-lead">A escolha começa com uma conversa sobre a sua audição. Depois, o que você percebe ao usar o aparelho orienta os ajustes.</p>
+    </div>
+    <ol class="opm-steps" role="list" aria-label="Jornada de cuidado Opimed">
+      <li class="opm-step"><span class="opm-step__icon" aria-hidden="true"><svg><use href="#opm-i-ear"></use></svg></span><h3>Avaliação da audição</h3><p>A fonoaudióloga avalia sua audição e entende sua rotina.</p></li>
+      <li class="opm-step"><span class="opm-step__icon" aria-hidden="true"><svg><use href="#opm-i-layers"></use></svg></span><h3>Escolha orientada</h3><p>Você conhece e compara as tecnologias indicadas para o seu caso.</p></li>
+      <li class="opm-step"><span class="opm-step__icon" aria-hidden="true"><svg><use href="#opm-i-heart"></use></svg></span><h3>Experimente por 7 dias</h3><p>Use o aparelho em casa e nas suas atividades, gratuitamente.</p></li>
+      <li class="opm-step"><span class="opm-step__icon" aria-hidden="true"><svg><use href="#opm-i-tune"></use></svg></span><h3>Adaptação e ajustes</h3><p>Conte como foi a experiência para a fonoaudióloga ajustar o aparelho com você.</p></li>
+      <li class="opm-step"><span class="opm-step__icon" aria-hidden="true"><svg><use href="#opm-i-shield"></use></svg></span><h3>Acompanhamento</h3><p>Depois da escolha, nossa equipe acompanha sua adaptação.</p></li>
+    </ol>
+    <aside class="opm-after" aria-labelledby="opm-after-titulo">
+      <div>
+        <h3 id="opm-after-titulo">Depois da compra, a Opimed continua junto com você</h3>
+        <p>Você conta com retornos programados com fonoaudióloga para cuidar da sua adaptação.</p>
+      </div>
+      <ul class="opm-dots">
+        <li>Ajustes conforme a sua adaptação</li>
+        <li>Limpeza e conferência dos aparelhos</li>
+        <li>Orientações e esclarecimento de dúvidas</li>
+        <li>Orientação sobre manutenção e assistência técnica</li>
+      </ul>
+    </aside>
+  </div>
+</section>
+
+<!-- 05 | Família | Regional de Goiânia -->
+<section class="opm-sec opm-sec--cream" id="opm-familia" aria-labelledby="opm-familia-titulo">
+  <div class="opm-wrap opm-family">
+    <div class="opm-family__photo"><img src="../padrao/familia.webp" alt="Duas gerações conversam à mesa." width="1400" height="935" loading="eager"></div>
+    <div class="opm-family__text">
+      <p class="opm-eyebrow">Para a sua família</p>
+      <h2 class="opm-h2" id="opm-familia-titulo">Está procurando aparelhos auditivos para alguém que você ama?</h2>
+      <p class="opm-lead">Muitas vezes, são os filhos e os netos que dão o primeiro passo.</p>
+      <p>Você pode conversar com a equipe sobre a primeira visita e acompanhar seu familiar na avaliação. Em casa, vocês podem perceber juntos o que muda nas conversas.</p>
+      <div class="opm-family__actions">
+        <a class="opm-btn opm-btn--dark" href="#formulario" data-interest="familiar" data-cta="familia" data-opm-para="familiar" data-opm-intencao="familiar">Prefiro receber contato</a>
+        <a class="opm-link" href="#" data-whatsapp="familiar" data-cta="familia">Conversar pelo WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 06 | Depoimentos | Regional de Goiânia -->
+<section class="opm-sec" id="opm-depoimentos" aria-labelledby="opm-depo-titulo">
+  <div class="opm-wrap">
+    <div class="opm-sec-head">
+      <div>
+        <p class="opm-eyebrow">Depoimentos de pacientes</p>
+        <h2 class="opm-h2" id="opm-depo-titulo">Histórias de quem escolheu a Opimed</h2>
+      </div>
+      <p class="opm-lead">Pacientes contam como foi conhecer, experimentar e se adaptar ao aparelho auditivo.</p>
+    </div>
+    <ul class="opm-videos" role="list">
+      <li><div class="opm-video"><a href="https://www.youtube.com/watch?v=Zb3RKt5-QkU" target="_blank" rel="noopener noreferrer" aria-label="Assistir ao depoimento 1 no YouTube em nova aba"><span class="opm-frame"><img src="../padrao/depoimento-1.webp" alt="" width="540" height="960" loading="eager"></span><span class="opm-play"><svg aria-hidden="true"><use href="#opm-i-play"></use></svg></span></a></div></li>
+      <li><div class="opm-video"><a href="https://www.youtube.com/watch?v=Y8iA9ATEmCM" target="_blank" rel="noopener noreferrer" aria-label="Assistir ao depoimento 2 no YouTube em nova aba"><span class="opm-frame"><img src="../padrao/depoimento-2.webp" alt="" width="540" height="960" loading="eager"></span><span class="opm-play"><svg aria-hidden="true"><use href="#opm-i-play"></use></svg></span></a></div></li>
+      <li><div class="opm-video opm-video--wide"><a href="https://www.youtube.com/watch?v=6LmeGzFNNFA" target="_blank" rel="noopener noreferrer" aria-label="Assistir ao depoimento 3 no YouTube em nova aba"><span class="opm-frame"><img src="../padrao/depoimento-3.jpg" alt="" width="1280" height="720" loading="eager"></span><span class="opm-play"><svg aria-hidden="true"><use href="#opm-i-play"></use></svg></span></a></div></li>
+    </ul>
+  </div>
+</section>
+
+</div>
+</div>
 
     <!-- =================================================================
          08. ATENDIMENTO OPIMED
@@ -1993,6 +2097,8 @@ section[id], [id="condicoes-comerciais"] { scroll-margin-top: 0; }
         mensagens: {
           duvidas: "Olá! Vim pela página da Opimed e gostaria de tirar dúvidas sobre aparelhos auditivos.",
           credito: "Olá! Gostaria de tirar dúvidas sobre o Crédito Acessibilidade para aparelhos auditivos.",
+          linhas: "Olá! Quero conhecer todas as linhas de aparelhos auditivos da Opimed.",
+          familiar: "Olá! Quero orientação sobre aparelhos auditivos para um familiar.",
           simulador: "Olá! Fiz uma simulação na página e gostaria de tirar dúvidas sobre as condições de pagamento.",
           teste: "Olá! Gostaria de saber mais sobre o teste gratuito de aparelhos auditivos."
         }
@@ -2217,6 +2323,8 @@ section[id], [id="condicoes-comerciais"] { scroll-margin-top: 0; }
       range.style.setProperty("--p", (range.value / (prazos.length - 1) * 100) + "%");
       range.setAttribute("aria-valuetext", n + " parcelas");
       document.getElementById("sim-prazo-val").textContent = n;
+      document.getElementById("sim-whatsapp-label").textContent = faixa && faixa.taxaAnual == null
+        ? "Conhecer outras formas de pagamento" : "Tire suas dúvidas pelo WhatsApp";
       if (!faixa || faixa.taxaAnual == null) {
         info.textContent = "Sem taxa reduzida da linha para essa faixa.";
         boxRes.hidden = true; boxSem.hidden = false; legal.textContent = ""; return;
@@ -2248,22 +2356,7 @@ section[id], [id="condicoes-comerciais"] { scroll-margin-top: 0; }
     document.getElementById("base-legal-fontes").innerHTML = "Fontes oficiais: " + CFG.fontesOficiais.map(function (f) { return '<a href="' + esc(f.url) + '" target="_blank" rel="noopener">' + esc(f.rotulo) + "</a>"; }).join(", ") + ".";
     document.getElementById("formas").innerHTML = CFG.outrasFormas.map(function (f) { return '<li class="forma"><span class="ic-tile">' + icone(f.icone) + "</span>" + esc(f.rotulo) + "</li>"; }).join("");
 
-    var marcaEscopo = { referencia: "", portfolio: "*", condicoes: "**" };
-    function attrHtml(a, i) {
-      return '<div class="attr" data-chave="' + esc(a.chave || "") + '" data-anim data-anim-delay="' + ((i % 4) + 1) + '"><span class="ic-tile">' + icone(a.icone) + "</span><div><strong>" +
-        esc(a.titulo) + esc(marcaEscopo[a.escopo] || "") + "</strong><span>" + esc(a.texto) + "</span></div></div>";
-    }
-    var metade = Math.ceil(CFG.atributos.length / 2);
-    document.getElementById("attrs-esq").innerHTML = CFG.atributos.slice(0, metade).map(attrHtml).join("");
-    document.getElementById("attrs-dir").innerHTML = CFG.atributos.slice(metade).map(function (a, i) { return attrHtml(a, i + metade); }).join("");
-    document.getElementById("tec-nota").textContent = tpl(CFG.notaAtributos);
-    $$(".attr[data-chave]").forEach(function (el) { var k = el.getAttribute("data-chave"); if (k) aplicarValidacao(el, k); });
-
-    document.getElementById("brand-cards").innerHTML = CFG.marcas.map(function (m, i) {
-      return '<div class="brand-card" data-anim data-anim-delay="' + (i + 1) + '"><svg class="ondas" viewBox="0 0 1200 400" preserveAspectRatio="none" aria-hidden="true"><use href="#ondas"/></svg>' +
-        (preenchido(m.logo) ? '<img src="' + esc(m.logo) + '" alt="' + esc(m.nome) + '" loading="lazy" onerror="this.outerHTML=\'<span class=&quot;brand-card__name&quot;>' + esc(m.nome) + '</span>\'">' : '<span class="brand-card__name">' + esc(m.nome) + "</span>") +
-        '<span class="brand-card__cap">Experimente na Opimed</span></div>';
-    }).join("");
+    document.getElementById("opm-tec-nota").textContent = tpl(CFG.notaAtributos);
 
     var st = document.getElementById("stats");
     st.innerHTML = CFG.stats.filter(function (s) { return preenchido(s.valor); }).map(function (s) {
